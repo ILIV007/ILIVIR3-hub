@@ -39,10 +39,4 @@ export const techFeedItems: TechFeedItem[] = [
     source: "TradeAgent IV", date: "2025-11-10",
     url: "https://t.me/TradeAgentIV",
   },
-  {
-    id: "6", tag: "DevOps",
-    title: "Autonomous AI Development", titleFa: "توسعه خودمختار AI",
-    source: "Hades Army", date: "2025-12-05",
-    url: "https://github.com/ILIV007/Hades-Army",
-  },
 ];

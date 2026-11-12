@@ -5,7 +5,7 @@
 [![Cloudflare Pages](https://img.shields.io/badge/Cloudflare-F69652?style=for-the-badge&logo=cloudflare&logoColor=white)](https://pages.cloudflare.com/)
 [![Telegram Bot](https://img.shields.io/badge/Telegram-ILIVIR3-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/ILIVIR3)
 [![GitHub](https://img.shields.io/badge/GitHub-ILIV007-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ILIV007/ILIVIR3-hub)
-![Version](https://img.shields.io/badge/Version-11.4-blue?style=flat-square)
+![Version](https://img.shields.io/badge/Version-11.5.1-blue?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
 ---
@@ -166,10 +166,10 @@ The site supports English and Persian (Farsi) with full RTL layout:
 
 ## 🔗 Related Projects
 
-- **[IVAI Bot](https://t.me/IVAI_bot)** — AI-powered Telegram bot using Gemini
-- **[TradeAgent IV](https://t.me/TradeAgentIV_bot)** — AI trading analysis bot
+- **[IVAI Bot](https://t.me/IVAI_Llm_bot)** — AI-powered Telegram bot using Gemini
+- **[TradeAgent IV](https://t.me/Trade_Agent_IV_bot)** — AI trading analysis bot
 - **[Arkeen Serpent](https://arkeen-serpent.pages.dev/)** — Space-themed Snake game (Telegram Mini App)
-- **[Donate Platform](https://iliv007-donate.pages.dev)** — Open-source donation platform
+- **[Donate Platform](https://donate-iv.pages.dev/)** — Crypto donation page (BTC, BNB, USDT, TRX)
 
 ---
 

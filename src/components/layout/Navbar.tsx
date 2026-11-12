@@ -62,7 +62,7 @@ export function Navbar() {
             type="button"
             onClick={toggleLang}
             aria-label={lang === "en" ? "Switch to Persian" : "Switch to English"}
-            className="flex items-center gap-1 text-xs text-navy-400 hover:text-accent-cyan transition-colors"
+            className="flex items-center justify-center gap-1 min-h-11 min-w-11 px-2 text-xs text-navy-400 hover:text-accent-cyan transition-colors"
           >
             <Globe className="w-3.5 h-3.5" />
             {lang === "en" ? "FA" : "EN"}
@@ -72,13 +72,13 @@ export function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub profile"
-            className="text-navy-400 hover:text-white transition-colors"
+            className="flex items-center justify-center w-11 h-11 text-navy-400 hover:text-white transition-colors"
           >
             <Github className="w-5 h-5" />
           </a>
           <button
             type="button"
-            className="md:hidden text-navy-400 hover:text-white"
+            className="md:hidden flex items-center justify-center w-11 h-11 text-navy-400 hover:text-white"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             aria-controls={MOBILE_MENU_ID}

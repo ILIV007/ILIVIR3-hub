@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { GlassPanel } from "@components/ui/GlassPanel";
 import { Button } from "@components/ui/Button";
-import { Github, GitFork, Star, GitCommit } from "lucide-react";
+import { Github } from "lucide-react";
 import { useLang } from "@context/useLang";
 
 export function GitHubCTA() {
@@ -17,11 +17,6 @@ export function GitHubCTA() {
             </div>
             <h3 className="text-lg font-bold text-white mb-1">{t("Follow on GitHub", "ما را در گیت‌هاب دنبال کنید")}</h3>
             <p className="text-navy-400 text-sm mb-4 max-w-md mx-auto">{t("Explore the source code, contribute, and stay updated.", "کد منبع را کاوش کنید، مشارکت کنید و به‌روز بمانید.")}</p>
-            <div className="flex items-center justify-center gap-5 mb-5 text-navy-500 text-xs">
-              <div className="flex items-center gap-1.5"><Star className="w-3.5 h-3.5 text-amber-400" />150+ {t("Stars", "استار")}</div>
-              <div className="flex items-center gap-1.5"><GitFork className="w-3.5 h-3.5 text-accent-cyan" />30+ {t("Forks", "فورک")}</div>
-              <div className="flex items-center gap-1.5"><GitCommit className="w-3.5 h-3.5 text-emerald-400" />500+ {t("Commits", "کامیت")}</div>
-            </div>
             <Button href="https://github.com/ILIV007" size="md" icon={<Github className="w-4 h-4" />}>
               {t("Visit GitHub", "مشاهده گیت‌هاب")}
             </Button>

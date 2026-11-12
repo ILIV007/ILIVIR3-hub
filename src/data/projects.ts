@@ -35,14 +35,14 @@ export const projects: Project[] = [
     titleFa: "AI Admin",
     category: "AI",
     status: "Active",
-    version: "0.7.3",
+    version: "3.5.0",
     released: "2026-01",
     description:
-      "A Telegram channel content-processing bot built on Cloudflare Workers. Accepts raw posts in private chat, cleans them, rewrites them with AI (Gemini or OpenRouter), formats them with HTML, and publishes them to your channel. Can also edit posts already published where the bot is an admin. Runs 100% on the free tier — no servers, no databases, no monthly bill. Live example: @ILIVIR3 channel on Telegram.",
+      "A Telegram channel content-processing bot built on Cloudflare Workers. Accepts raw posts in private chat, cleans them, rewrites them with AI (Gemini or OpenRouter), formats them with HTML, and publishes them to your channel — with rich messages, spread scheduling, and an album queue. Prompts are carried byte-for-byte, never rewritten. Runs 100% on the free tier — no servers, no databases, no monthly bill. Live example: @ILIVIR3 channel on Telegram.",
     descriptionFa:
-      "ربات پردازش محتوای کانال تلگرام روی Cloudflare Workers. پست‌های خام را در چت خصوصی دریافت می‌کند، پاکسازی و با AI (Gemini یا OpenRouter) بازنویسی می‌کند، با HTML فرمت می‌کند و در کانال شما منتشر می‌کند. کل سیستم روی لایه رایگان Cloudflare Workers اجرا می‌شود — بدون سرور، بدون دیتابیس، بدون قبض ماهانه. نمونه واقعی استفاده: کانال @ILIVIR3 در تلگرام.",
-    shortDesc: "Telegram channel admin bot with AI rewriting",
-    shortDescFa: "ربات ادمین کانال با بازنویسی AI",
+      "ربات پردازش محتوای کانال تلگرام روی Cloudflare Workers. پست‌های خام را در چت خصوصی دریافت می‌کند، پاکسازی و با AI (Gemini یا OpenRouter) بازنویسی می‌کند، با HTML فرمت می‌کند و در کانال شما منتشر می‌کند — با پیام‌های ریچ، زمان‌بندی گسترده و صف آلبوم. پرامپت‌ها بایت‌به‌بایت حفظ می‌شوند و هرگز بازنویسی نمی‌شوند. کل سیستم روی لایه رایگان Cloudflare Workers اجرا می‌شود — بدون سرور، بدون دیتابیس، بدون قبض ماهانه. نمونه واقعی استفاده: کانال @ILIVIR3 در تلگرام.",
+    shortDesc: "Telegram channel editor — rich posts, smart scheduling",
+    shortDescFa: "ادیتور کانال تلگرام — پست ریچ، زمان‌بندی هوشمند",
     github: "https://github.com/ILIV007/AI-admin",
     telegram: "https://t.me/ILIVIR3",
     tags: ["Telegram", "Gemini", "OpenRouter", "Cloudflare Workers", "AI"],
@@ -52,18 +52,18 @@ export const projects: Project[] = [
   {
     id: "2",
     slug: "tradeagent-iv",
-    title: "TradeAgent IV HYBRID",
-    titleFa: "TradeAgent IV HYBRID",
+    title: "TradeAgent IV",
+    titleFa: "TradeAgent IV",
     category: "Finance",
     status: "Active",
-    version: "4.3.2",
+    version: "6.1.11",
     released: "2024-03",
     description:
-      "Advanced serverless cryptocurrency intelligence system on Cloudflare Workers. Automates Telegram channel posting with real-time market analysis, powered by a proprietary Emotion Engine that gauges market psychology using BTC/ETH price action, Fear & Greed Index, and BTC Dominance. Multi-model AI failover across Gemini and OpenRouter with bilingual EN/FA output. Tracks 3 tiers of coins (blue chips, utility/L2s, meme/AI).",
+      "Serverless cryptocurrency intelligence system on Cloudflare Workers. Automates the @TradeAgentIV Telegram channel with a flagship AI market analysis (verdict, drivers, scenarios, invalidation), a macro calendar, a morning brief, top movers, and price snapshots. Multi-model AI failover across Workers AI, Gemini, Groq, and OpenRouter, with bilingual EN/FA output. A lean CPU diet keeps every cron tick inside the free plan's 10ms budget.",
     descriptionFa:
-      "سیستم هوشمند سرورلس ارز دیجیتال روی Cloudflare Workers. ارسال خودکار تحلیل بازار در کانال تلگرام با موتور اختصاصی Emotion که روانشناسی بازار را از روی قیمت BTC/ETH، شاخص Fear & Greed و سلطه BTC تحلیل می‌کند. فیل‌اور چندمدلی AI بین Gemini و OpenRouter با خروجی دوزبانه EN/FA. ردیابی ۳ لایه ارز (blue chips، utility/L2، meme/AI).",
-    shortDesc: "AI crypto intelligence with emotion engine",
-    shortDescFa: "هوش ارز دیجیتال با موتور احساسات",
+      "سیستم هوشمند سرورلس ارز دیجیتال روی Cloudflare Workers. کانال تلگرام @TradeAgentIV را با تحلیل پرچم‌دار AI بازار (حکم، محرک‌ها، سناریوها، ابطال)، تقویم ماکرو، بریف صبحگاهی، برترین‌های بازار و اسنپ‌شات قیمت به‌صورت خودکار اداره می‌کند. فیل‌اور چندمدلی AI بین Workers AI، Gemini، Groq و OpenRouter با خروجی دوزبانه EN/FA. رژیم سبک CPU هر تیک کرون را در بودجه ۱۰ میلی‌ثانیه‌ای پلن رایگان نگه می‌دارد.",
+    shortDesc: "Flagship AI market analysis + macro calendar + briefs",
+    shortDescFa: "تحلیل پرچم‌دار AI بازار + تقویم ماکرو + بریف",
     github: "https://github.com/ILIV007/TradeAgentIV",
     telegram: "https://t.me/TradeAgentIV",
     tags: ["Trading", "AI", "Gemini", "Cloudflare Workers", "Crypto", "Finance"],
@@ -112,6 +112,27 @@ export const projects: Project[] = [
     featured: true,
   },
 
+  {
+    id: "13",
+    slug: "proxiv3",
+    title: "Proxiv3",
+    titleFa: "Proxiv3",
+    category: "Tool",
+    status: "Active",
+    version: "Live",
+    released: "2026-11",
+    description:
+      "MTProto proxy bot with a fully independent verifier pipeline — its own registry, GitHub Actions verifier, and a worker that serves only its own proxy pool. Deep-verifies every proxy, keeps only the best-quality servers, and auto-posts them to the channel in bursts, one country per post. Live: @Prox_IVbot on Telegram, channel @Proxiv3.",
+    descriptionFa:
+      "ربات پروکسی MTProto با خط لوله اعتبارسنجی کاملاً مستقل — رجیستری خودش، وریفایر GitHub Actions و ورکری که فقط استخر پروکسی خودش را سرو می‌کند. هر پروکسی را عمیق بررسی می‌کند، فقط بهترین سرورها را نگه می‌دارد و به‌صورت خودکار در کانال منتشر می‌کند؛ یک کشور در هر پست. زنده: @Prox_IVbot در تلگرام، کانال @Proxiv3.",
+    shortDesc: "MTProto proxy bot — verified live pool",
+    shortDescFa: "ربات پروکسی MTProto — استخر زنده اعتبارسنجی‌شده",
+    github: "https://github.com/ILIV007/Proxiv3",
+    telegram: "https://t.me/Prox_IVbot",
+    tags: ["Telegram", "MTProto", "Proxy", "Cloudflare Workers"],
+    featured: true,
+  },
+
   // ─────────────────────────────────────────────────────────────────
   // FEATURED — Content engines & platforms
   // ─────────────────────────────────────────────────────────────────
@@ -123,58 +144,18 @@ export const projects: Project[] = [
     titleFa: "Fredy",
     category: "AI",
     status: "Active",
-    version: "1.3.0",
+    version: "14.3.2",
     released: "2026-03",
     description:
-      "Production-ready serverless Content Operating System that automatically collects, processes, and publishes high-quality developer content to Telegram channels. Built entirely on Cloudflare's free tier. Plugin-based architecture with 12 content source providers (GitHub, NewsAPI, NASA, Hacker News, Dev.to, Reddit, XKCD, etc.), 6-dimension content quality scoring, smart scheduler, humanized post formatting, and 10-screen admin control panel. Live example: @ILIVIR3 channel on Telegram.",
+      "Autonomous AI tech-news publisher for the @ILIVIR3 Telegram channel, built on Cloudflare Workers + KV. Publishes a daily arXiv Paper of the Day, NASA APOD, music, and a Creator series of person-photo edit prompts (Mon/Wed/Fri), with a Persian normalizer for clean FA copy, a negative cache, and parallel category generation to stay inside the free tier.",
     descriptionFa:
-      "سیستم‌عامل محتوای سرورلس آماده پروداکشن که محتوای باکیفیت توسعه‌دهنده را به‌صورت خودکار جمع‌آوری، پردازش و در کانال‌های تلگرام منتشر می‌کند. کاملاً روی لایه رایگان Cloudflare. معماری پلاگین‌محور با ۱۲ منبع محتوا (GitHub، NewsAPI، NASA، Hacker News، Dev.to، Reddit، XKCD و...)، امتیازدهی ۶ بعدی کیفیت محتوا، زمان‌بند هوشمند، فرمت انسانی پست و پنل ادمین ۱۰ صفحه‌ای. نمونه واقعی استفاده: کانال @ILIVIR3 در تلگرام.",
-    shortDesc: "AI content engine for developer channels",
-    shortDescFa: "موتور محتوای AI برای کانال‌های دولوپر",
+      "ناشر خودکار اخبار تکنولوژی با AI برای کانال تلگرام @ILIVIR3، ساخته‌شده روی Cloudflare Workers و KV. روزانه Paper of the Day از arXiv، NASA APOD، موزیک و سری Creator با پرامپت‌های ویرایش عکس شخصی (دوشنبه/چهارشنبه/جمعه) منتشر می‌کند؛ با نرمال‌ساز فارسی برای متن تمیز، کش منفی و تولید موازی دسته‌ها برای ماندن در پلن رایگان.",
+    shortDesc: "Autonomous AI tech-news publisher",
+    shortDescFa: "ناشر خودکار اخبار تکنولوژی با AI",
     github: "https://github.com/ILIV007/Fredy-admin",
     telegram: "https://t.me/ILIVIR3",
     tags: ["Telegram", "AI", "Gemini", "Cloudflare Workers", "Content", "Plugin"],
     featured: true,
-  },
-
-  {
-    id: "6",
-    slug: "hades-army",
-    title: "Hades Army",
-    titleFa: "Hades Army",
-    category: "AI",
-    status: "In Development",
-    version: "0.8.0",
-    released: "2026-04",
-    description:
-      "Autonomous AI development platform designed to run on Cloudflare Workers. Complete ecosystem for managing AI agents, code reviews, approvals, memory management, and deployments — all serverless at the edge. Multi-agent system (Builder, Reviewer, Analyzer, Tester, Deployer), 7-stage code review pipeline, multi-level approval workflows with escalation, persistent memory with versioning and rollback, real-time monitoring, and security-first design with secret scanning and RBAC.",
-    descriptionFa:
-      "پلتفرم توسعه خودمختار AI روی Cloudflare Workers. اکوسیستم کامل برای مدیریت agent‌های AI، code review، تأییدها، مدیریت حافظه و دیپلوی — همگی سرورلس. سیستم چند agent (Builder، Reviewer، Analyzer، Tester، Deployer)، خط لوله ۷ مرحله‌ای code review، گردش کار تأیید چندسطحی با escalation، حافظه پایدار با نسخه‌گذاری، مانیتورینگ لحظه‌ای و امنیت اولویت‌بخش با secret scanning و RBAC.",
-    shortDesc: "Autonomous AI dev platform — multi-agent system",
-    shortDescFa: "پلتفرم توسعه خودمختار AI — چند agent",
-    github: "https://github.com/ILIV007/Hades-Army",
-    tags: ["AI", "Cloudflare Workers", "Multi-Agent", "Automation", "D1", "KV"],
-    featured: true,
-  },
-
-  {
-    id: "7",
-    slug: "pixoris",
-    title: "Pixoris",
-    titleFa: "Pixoris",
-    category: "Web",
-    status: "In Development",
-    version: "4.5",
-    released: "2026-03",
-    description:
-      "Gaming website for game news and digital product sales. Frontend on Cloudflare Pages and backend on Cloudflare Workers. Single consolidated stylesheet (no render-blocking @import), right sidebar navigation with mobile drawer, admin panel with 10 tabs (Posts, Products, Media, Users, Audit Logs, Settings, etc.), and optimized API with bootstrap endpoint and Cloudflare Cache API. Includes Pac Mode and background music.",
-    descriptionFa:
-      "سایت گیمینگ برای اخبار بازی و فروش محصولات دیجیتال. فرانت روی Cloudflare Pages و بک‌اند روی Cloudflare Workers. استایل‌شیت یکپارچه (بدون @import رندر-بلاک)، ناوبری سایدبار راست با دراور موبایل، پنل ادمین ۱۰ تب (پست، محصول، مدیا، کاربران، لاگ‌ها، تنظیمات و...) و API بهینه با bootstrap endpoint و Cache API. دارای Pac Mode و موسیقی پس‌زمینه.",
-    shortDesc: "Gaming news + shop on Cloudflare",
-    shortDescFa: "اخبار گیم + فروشگاه روی Cloudflare",
-    github: "https://github.com/ILIV007/Pixoris",
-    tags: ["React", "Cloudflare Workers", "Gaming", "E-commerce", "Web"],
-    featured: false,
   },
 
   // ─────────────────────────────────────────────────────────────────
@@ -188,17 +169,17 @@ export const projects: Project[] = [
     titleFa: "IVAI Bot",
     category: "AI",
     status: "Active",
-    version: "2.0",
+    version: "3.7.9",
     released: "2024-01",
     description:
-      "Smart Telegram bot powered by Gemini AI. Multi-model support with version switching, advanced prompt master system, and user management. Direct connection to Gemini models with auto-update capability.",
+      "AI assistant bot for the @ILIVIR3 channel and groups, running on Cloudflare Workers. Writes short fun/analysis comments on channel posts (Qwen3) and replies in groups (GLM Flash), triggered by channel posts, replies to its own messages, and mentions. Silent everywhere else.",
     descriptionFa:
-      "ربات هوشمند تلگرام با قدرت Gemini. پشتیبانی چند مدل با سوئیچ نسخه، سیستم پرامپت مستر پیشرفته و مدیریت کاربر. اتصال مستقیم به مدل‌های Gemini با آپدیت خودکار.",
-    shortDesc: "Telegram AI bot with Gemini",
-    shortDescFa: "ربات AI تلگرام با Gemini",
-    github: "https://github.com/ILIV007/IVAI",
+      "ربات دستیار AI برای کانال و گروه‌های @ILIVIR3 روی Cloudflare Workers. روی پست‌های کانال کامنت‌های کوتاه سرگرم‌کننده/تحلیلی می‌نویسد (Qwen3) و در گروه‌ها پاسخ می‌دهد (GLM Flash)؛ با پست کانال، ریپلای به پیام‌های خودش و منشن فعال می‌شود و بقیه‌جا ساکت است.",
+    shortDesc: "AI comment + reply bot for @ILIVIR3",
+    shortDescFa: "ربات کامنت و پاسخ AI برای @ILIVIR3",
+    github: "https://github.com/ILIV007/IVAI-bot",
     telegram: "https://t.me/IVAI_LLM_bot",
-    tags: ["Telegram", "Gemini", "Python", "AI"],
+    tags: ["Telegram", "AI", "Cloudflare Workers", "Qwen", "GLM"],
     featured: false,
   },
 
@@ -212,54 +193,14 @@ export const projects: Project[] = [
     version: "1.0",
     released: "2025-06",
     description:
-      "Donation platform with multiple payment gateways. Reporting and contribution management for open-source projects.",
+      "Redesigned crypto donation page for open-source projects. Four wallets — BTC, BNB, USDT (TRC20) and TRX — with QR codes, one-tap copy, and an EN/FA interface. Live at donate-iv.pages.dev.",
     descriptionFa:
-      "پلتفرم دونیشن با درگاه‌های متنوع. گزارش‌دهی و مدیریت کمک‌ها برای پروژه‌های متن‌باز.",
-    shortDesc: "Donation platform with payment gateways",
-    shortDescFa: "پلتفرم دونیشن با درگاه پرداخت",
+      "صفحه دونیشن کریپتویی بازطراحی‌شده برای پروژه‌های متن‌باز. چهار کیف پول — BTC، BNB، USDT (TRC20) و TRX — با QR کد، کپی تک‌ضربه‌ای و رابط دوزبانه EN/FA. زنده در donate-iv.pages.dev.",
+    shortDesc: "Crypto donations — BTC, BNB, USDT, TRX",
+    shortDescFa: "دونیشن کریپتو — BTC، BNB، USDT، TRX",
     github: "https://github.com/ILIV007/Donate",
-    demo: "https://iliv007-donate.pages.dev",
-    tags: ["React", "Payment", "Web"],
-    featured: false,
-  },
-
-  {
-    id: "10",
-    slug: "xo-game",
-    title: "XO Game (Tic-Tac-Toe)",
-    titleFa: "بازی دوز",
-    category: "Game",
-    status: "Archived",
-    version: "1.0",
-    released: "2024-09",
-    description:
-      "Tic-Tac-Toe (دوز) game written in C++ as a university academic project. Classic two-player console implementation.",
-    descriptionFa:
-      "بازی دوز (Tic-Tac-Toe) نوشته‌شده با C++ به عنوان پروژه دانشگاهی. پیاده‌سازی کلاسیک دو نفره در کنسول.",
-    shortDesc: "C++ Tic-Tac-Toe — university project",
-    shortDescFa: "بازی دوز C++ — پروژه دانشگاهی",
-    github: "https://github.com/ILIV007/XO-GitHub",
-    tags: ["C++", "Game", "Console", "Academic"],
-    featured: false,
-  },
-
-  {
-    id: "11",
-    slug: "atlas-ea",
-    title: "AtlasEA",
-    titleFa: "AtlasEA",
-    category: "Trading",
-    status: "Beta",
-    version: "0.1.23",
-    released: "2026-04",
-    description:
-      "MetaTrader 5 Expert Advisor (EA) — beta release. Modular architecture with 25+ components: Audit, Bootstrap, Config, Contracts, Core, Diagnostics, Engines, Events, Infrastructure, Interfaces, Optimization, Performance, Plugins, Profiles, Recovery, Replay, Strategies, StrategySDK, Testing, Trading, Validation, and more. Designed for serious algorithmic trading with full testing and validation pipeline.",
-    descriptionFa:
-      "اکسپرت آدوایزر MetaTrader 5 — نسخه بتا. معماری ماژولار با ۲۵+ کامپوننت: Audit، Bootstrap، Config، Contracts، Core، Diagnostics، Engines، Events، Infrastructure، Interfaces، Optimization، Performance، Plugins، Profiles، Recovery، Replay، Strategies، StrategySDK، Testing، Trading، Validation و بیشتر. طراحی‌شده برای ترید الگوریتمی حرفه‌ای با خط لوله کامل تست و اعتبارسنجی.",
-    shortDesc: "MetaTrader 5 Expert Advisor (beta)",
-    shortDescFa: "اکسپرت MetaTrader 5 (بتا)",
-    github: "https://github.com/ILIV007/AtlasEA",
-    tags: ["MQL5", "MetaTrader 5", "Trading", "Expert Advisor", "Algorithmic"],
+    demo: "https://donate-iv.pages.dev/",
+    tags: ["Crypto", "Donation", "Web"],
     featured: false,
   },
 
@@ -282,6 +223,44 @@ export const projects: Project[] = [
     demo: "https://ilivir3.pages.dev",
     telegram: "https://t.me/ILIVIR3",
     tags: ["React", "TypeScript", "Tailwind", "Three.js", "Cloudflare Pages"],
+    featured: false,
+  },
+
+  {
+    id: "14",
+    slug: "prime-skill",
+    title: "Prime Skill",
+    titleFa: "Prime Skill",
+    category: "Tool",
+    status: "Active",
+    released: "2026-11",
+    description:
+      "Curated public collection of 84 genuinely useful agent skills in 7 categories, plus a separate Recommended MCPs shelf (capped at 12, one per job). Browsable by humans and agents, with a machine-readable manifest generating the README tables. Strict entry rules: real SKILL.md, maintained, paid dependencies labelled.",
+    descriptionFa:
+      "مجموعهٔ عمومی منتخب ۸۴ مهارت واقعاً کاربردی ایجنت در ۷ دسته، به‌علاوه قفسهٔ جداگانه MCPهای پیشنهادی (سقف ۱۲، یکی برای هر کار). قابل مرور برای انسان و ایجنت، با مانیفست ماشین‌خوان که جدول‌های README را می‌سازد. قوانین سخت ورود: SKILL.md واقعی، نگهداری‌شده، وابستگی‌های پولی برچسب‌خورده.",
+    shortDesc: "Curated collection of 84 agent skills",
+    shortDescFa: "مجموعه منتخب ۸۴ مهارت ایجنت",
+    github: "https://github.com/ILIV007/prime-skill",
+    demo: "https://iliv007.github.io/prime-skill/",
+    tags: ["AI", "Agents", "Skills", "MCP", "Open Source"],
+    featured: true,
+  },
+
+  {
+    id: "15",
+    slug: "ivai-app",
+    title: "IVAI App",
+    titleFa: "IVAI App",
+    category: "Web",
+    status: "In Development",
+    description:
+      "Companion web app for the IVAI assistant ecosystem — public and pinned on the profile, currently being completed.",
+    descriptionFa:
+      "وب‌اپ همراه اکوسیستم دستیار IVAI — عمومی و پین‌شده در پروفایل، در حال تکمیل.",
+    shortDesc: "IVAI companion web app",
+    shortDescFa: "وب‌اپ همراه IVAI",
+    github: "https://github.com/ILIV007/IVAI-App",
+    tags: ["React", "AI", "Web"],
     featured: false,
   },
 ];
