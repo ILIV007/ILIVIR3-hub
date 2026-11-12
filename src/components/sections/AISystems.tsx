@@ -82,7 +82,7 @@ export function AISystems() {
   const arrow = dir === "rtl" ? <ArrowRight className="w-3.5 h-3.5 rotate-180" /> : <ArrowRight className="w-3.5 h-3.5" />;
 
   // Pick the AI-bots we want to spotlight (excluding the more "infra" ones like Hades-Army)
-  const spotlightSlugs = ["ai-admin", "tradeagent-iv", "lyra", "fredy-admin"];
+  const spotlightSlugs = ["ai-admin", "tradeagent-iv", "lyra", "fredy-admin", "ivai-bot"];
   const spotlight: Project[] = spotlightSlugs
     .map((slug) => projects.find((p) => p.slug === slug))
     .filter((p): p is Project => Boolean(p));
