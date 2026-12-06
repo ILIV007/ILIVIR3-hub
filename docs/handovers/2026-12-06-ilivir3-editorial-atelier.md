@@ -2,15 +2,15 @@
 
 ## Status at a glance
 
-The bilingual portfolio implementation is ready for review on the isolated feature branch. It covers Home, Projects, Project Details, Services, About, and Contact; showcases Eggino, IVAI Bot, Void Ads, and Prime Agent; and keeps production unchanged. The public sandbox preview is still running at [the preview URL](https://5173-ide77yjn11wuyr9jm4mif-35fa7248.us2.manus.computer/).
+The bilingual portfolio implementation is ready for review on the pushed feature branch. It covers Home, Projects, Project Details, Services, About, and Contact; showcases Eggino, IVAI Bot, Void Ads, and Prime Agent; and keeps production unchanged. The current built preview is [available here](https://4176-ide77yjn11wuyr9jm4mif-35fa7248.us2.manus.computer).
 
-The final read-only code review found no remaining correctness, security, or data-loss findings. Its only required item was this handover document. The branch remains local and uncommitted: no PR was created, pushed, merged, or deployed.
+The final read-only code review found no remaining correctness, security, or data-loss findings. Its only required item was this handover document. The branch is pushed and open as draft [PR #1](https://github.com/ILIV007/ILIVIR3-hub/pull/1) against `main`; the PR includes this handover-only follow-up on top of the previously verified feature head `0f6064d3503a9bcab0e17dd9e024fd684d9070fd`. No merge or deployment has occurred.
 
 ## Preview and screenshots
 
-- Public preview: https://5173-ide77yjn11wuyr9jm4mif-35fa7248.us2.manus.computer/
-- Local preview endpoint: http://127.0.0.1:5173/
-- Both the local endpoint and forwarding URL were checked. The final forwarding sweep returned HTTP 200 for all 10 route variants, with expected titles, canonical URLs, and `og:url` values; no browser page errors or failed requests were recorded.
+- Current built preview (verified HTTP 200): https://4176-ide77yjn11wuyr9jm4mif-35fa7248.us2.manus.computer
+- Historical local development endpoint (not the current preview): `http://127.0.0.1:5173/`.
+- The local endpoint was checked during earlier development. The final built-preview forwarding sweep returned HTTP 200 for all 10 route variants, with expected titles, canonical URLs, and `og:url` values; no browser page errors or failed requests were recorded.
 
 Requested English and Persian captures (1440 px wide):
 
@@ -27,6 +27,14 @@ Additional responsive review captures:
 - Projects mobile 390×844: `/workspace/ILIVIR3-hub-editorial-atelier/.impeccable/review/impeccable-projects/390x844-full.png`
 
 All eight screenshot files were present and non-empty when checked.
+
+Latest review and built-preview captures:
+
+- Home, English desktop 1440×1000: [second-review capture](../../.impeccable/review/second-review/home-en-desktop-1440x1000.png)
+- Home, Persian mobile 390×844: [second-review capture](../../.impeccable/review/second-review/home-fa-mobile-390x844.png)
+- Projects, Persian mobile full page: [second-review capture](../../.impeccable/review/second-review/projects-fa-mobile-390-full.png)
+- Final built-preview English desktop capture: `/workspace/artifacts/ilivir3/final-forwarded-desktop-1440x1000-en.png`
+- Final built-preview Persian mobile capture: `/workspace/artifacts/ilivir3/final-forwarded-mobile-390x844-fa.png`
 
 ## Showcase links and verification
 
@@ -52,14 +60,14 @@ The clean temporary copy was `/tmp/ilivir3-verify.ch2nth`, installed from the re
 
 The final browser sweep checked `/`, `/projects`, `/projects/`, `/project/eggino`, `/project/ivai-bot/`, `/project/void-ads`, `/project/prime-agent`, `/services`, `/about`, and `/contact`. All returned 200 and the expected title/canonical/OG metadata. `/sitemap.xml`, `/site.webmanifest`, and `/og-image.svg` also returned 200. The sweep recorded zero page errors and zero failed requests.
 
-The local checks ran under Node v24.22.1. CI is configured for `ubuntu-latest` and the repository’s `.nvmrc` Node version; no remote CI run was observed because this branch was not pushed.
+The local checks ran under Node v24.22.1. CI is configured for `ubuntu-latest` and the repository’s `.nvmrc` Node version. The original local-only verification predated the push; afterward, GitHub reported 2/2 successful checks on the pre-handover PR head `0f6064d3503a9bcab0e17dd9e024fd684d9070fd` (Cloudflare Pages and CI/Lint, Type-check & Build).
 
 ## Malformed URL: Vite versus a generic static fallback
 
 Raw malformed path testing shows the 500 is not limited to Vite’s development server:
 
-- Dev endpoint request `GET http://127.0.0.1:5173/project/%E0` returned HTTP 500 with `URI malformed`.
-- In the clean built copy, the preview was started with `npm run preview -- --host 127.0.0.1 --port 4174 --strictPort`. Its root returned 200, but `GET http://127.0.0.1:4174/project/%E0` also returned HTTP 500 and the response contained `URI malformed`.
+- Historical local dev endpoint request `GET http://127.0.0.1:5173/project/%E0` returned HTTP 500 with `URI malformed`.
+- In the clean built copy, a historical local preview was started with `npm run preview -- --host 127.0.0.1 --port 4174 --strictPort`. Its root returned 200, but `GET http://127.0.0.1:4174/project/%E0` also returned HTTP 500 and the response contained `URI malformed`.
 - A separate local `ThreadingHTTPServer` harness that served `dist/index.html` as a generic SPA fallback for unknown paths rendered the app’s `Page not found — ILIVIR3` page with H1 `404` for `GET http://127.0.0.1:4175/project/%E0`.
 - The validly encoded route `/project/%25E0` reached the app and rendered the same 404 page.
 
@@ -162,9 +170,9 @@ The files below are the exact feature-branch changes plus this handover; grouped
 - `.impeccable/review/second-review/home-fa-mobile-full.png`
 - `.impeccable/review/second-review/projects-fa-mobile-390-full.png`
 
-## Final PR-preparation update — 2026-12-06
+## Final PR and handover-only update — 2026-12-06
 
-The initial local-only status above has been superseded: the feature commit was pushed to the isolated branch and opened as draft PR #1. The connector confirmed the PR is open and marked draft, with `main` as the base and `feat/ilivir3-editorial-atelier` as the head. The PR head matched the implementation commit above when created. The feature worktree and the separate `main` checkout were both clean after that operation.
+The feature branch is pushed and remains open as draft PR #1 against `main`, with `feat/ilivir3-editorial-atelier` as the head. The verified PR head before this handover-only follow-up was `0f6064d3503a9bcab0e17dd9e024fd684d9070fd`; the follow-up commit changes only this handover document. The feature worktree and the separate `main` checkout were clean after the original PR push. No merge or deployment was performed.
 
 Fresh verification in the feature worktree immediately before committing:
 
@@ -172,7 +180,7 @@ Fresh verification in the feature worktree immediately before committing:
 - `npm run lint`, `npm run typecheck`, `npm run build`, and `git diff --check` — all passed.
 - The production build retains the known advisory: the Three.js vendor chunk is 873.19 kB, above Vite’s 700 kB warning threshold.
 - Browser QA covered the six routes and Persian mobile. The latest desktop-only hero spacing sets the hero to 820 px at widths of at least 1041 px; in the 1440×1000 review, Selected Work begins at y=917 and the 3D artwork remains visible. The 1040 px breakpoint is unchanged, and the Persian 390×844 mobile screenshot remained pixel-identical with no horizontal overflow.
-- The latest built preview returned HTTP 200 at `https://4176-ide77yjn11wuyr9jm4mif-35fa7248.us2.manus.computer`.
+- The current built preview returned HTTP 200 at `https://4176-ide77yjn11wuyr9jm4mif-35fa7248.us2.manus.computer`.
 
 No merge or deployment was performed. Cloudflare, production, and secrets were not changed.
 
