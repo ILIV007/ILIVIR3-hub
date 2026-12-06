@@ -90,8 +90,8 @@ Reachability assessment: none of the eight package paths is reachable from the s
 
 - Worktree: `/workspace/ILIVIR3-hub-editorial-atelier`
 - Branch: `feat/ilivir3-editorial-atelier`
-- HEAD: `e0191eb27590f447feae16d538566d5a6fa85380`
-- All feature changes are uncommitted; no commit, push, or PR exists.
+- Implementation commit: `e5f18574b45dee5f8333b7f9df09412879ed1eb6`
+- Draft PR: [#1 — Reframe ILIVIR3 as a bilingual Editorial Atelier portfolio](https://github.com/ILIV007/ILIVIR3-hub/pull/1), targeting `main`.
 - The separate `/workspace/ILIVIR3-hub` checkout remains clean on `main`; no production files, Cloudflare configuration, accounts, or secrets were changed. No deployment or merge occurred.
 - Remaining items: obtain Eggino’s exact public source/demo; decide whether to address the 873.19 kB Three.js chunk warning; handle the baseline dev-tool audit advisories in a separately scoped dependency/security change; and verify malformed raw-URI behavior on the production host only if that later becomes in scope.
 
@@ -157,6 +157,24 @@ The files below are the exact feature-branch changes plus this handover; grouped
 - `.impeccable/review/impeccable-home/390x844-full.png`
 - `.impeccable/review/impeccable-projects/1440x1000-full.png`
 - `.impeccable/review/impeccable-projects/390x844-full.png`
+- `.impeccable/review/second-review/home-en-desktop-1440x1000.png`
+- `.impeccable/review/second-review/home-fa-mobile-390x844.png`
+- `.impeccable/review/second-review/home-fa-mobile-full.png`
+- `.impeccable/review/second-review/projects-fa-mobile-390-full.png`
+
+## Final PR-preparation update — 2026-12-06
+
+The initial local-only status above has been superseded: the feature commit was pushed to the isolated branch and opened as draft PR #1. The connector confirmed the PR is open and marked draft, with `main` as the base and `feat/ilivir3-editorial-atelier` as the head. The PR head matched the implementation commit above when created. The feature worktree and the separate `main` checkout were both clean after that operation.
+
+Fresh verification in the feature worktree immediately before committing:
+
+- `npm test` — 6 passed, 0 failed.
+- `npm run lint`, `npm run typecheck`, `npm run build`, and `git diff --check` — all passed.
+- The production build retains the known advisory: the Three.js vendor chunk is 873.19 kB, above Vite’s 700 kB warning threshold.
+- Browser QA covered the six routes and Persian mobile. The latest desktop-only hero spacing sets the hero to 820 px at widths of at least 1041 px; in the 1440×1000 review, Selected Work begins at y=917 and the 3D artwork remains visible. The 1040 px breakpoint is unchanged, and the Persian 390×844 mobile screenshot remained pixel-identical with no horizontal overflow.
+- The latest built preview returned HTTP 200 at `https://4176-ide77yjn11wuyr9jm4mif-35fa7248.us2.manus.computer`.
+
+No merge or deployment was performed. Cloudflare, production, and secrets were not changed.
 
 ---
 
