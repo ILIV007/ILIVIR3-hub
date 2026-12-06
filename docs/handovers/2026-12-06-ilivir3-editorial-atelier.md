@@ -2,7 +2,7 @@
 
 ## Status at a glance
 
-The approved follow-up implementation is complete on `feat/ilivir3-editorial-atelier`. Final local build, tests, browser acceptance, and review captures are documented below. The branch-only Git delivery is still in progress and will be recorded after the commit is pushed to draft PR #1. Production, Cloudflare, and Sity remain unchanged; no merge or deployment has occurred.
+The approved follow-up implementation is complete on `feat/ilivir3-editorial-atelier`. The implementation and final-acceptance commit `b759b90920150d64f2fe7eda812c8a0c13362fbf` is pushed; this completion record is the subsequent documentation-only commit on the same branch. Existing draft PR #1 remains open, and production, Cloudflare, and Sity remain unchanged; no merge or deployment occurred.
 
 The initial full Ponytail review found that Persian Eggino route metadata fell through to an English generic description; the localized fallback and unit regression test are in place. The final full review found no must-fix issues and one English Projects intro wording issue (“is verified”), corrected to “awaits verification” and checked in browser acceptance. A separate non-blocking pending-oriented CSS naming note on verified image-less cards remains deferred because copy and styling distinguish their states.
 
@@ -220,9 +220,21 @@ Work remains on `feat/ilivir3-editorial-atelier` and draft PR #1. The next work 
 
 ### Branch and release boundary
 
-The reviewed code and screenshots are prepared on `feat/ilivir3-editorial-atelier`; branch commit and push to the existing draft [PR #1](https://github.com/ILIV007/ILIVIR3-hub/pull/1) are pending final diff review. The PR targets `main` and must remain a draft. Do not merge or deploy. The separate production checkout, production site, Cloudflare configuration, and all five Sity products remain unchanged.
+The reviewed implementation and 13 final captures were pushed as commit `b759b90920150d64f2fe7eda812c8a0c13362fbf` to `feat/ilivir3-editorial-atelier`, updating existing draft [PR #1](https://github.com/ILIV007/ILIVIR3-hub/pull/1). This plan/handover completion update is the subsequent documentation-only commit on the same branch. PR #1 targets `main` and remains open/draft. No merge, deployment, production, Cloudflare, or Sity changes occurred.
 
 The catalogue contains the 18 approved public, non-fork repositories documented in the source register. Eggino remains name-only and pending verification; it has no project link, image, or invented summary. The public-copy scan for “Iliya” and “ایلیا” returned no matches in `src`, `index.html`, `public`, or `README.md`; `ILIV007` is the only personal identity used in public copy. The original Prime Agent artwork blob is unchanged (`873598f01e57029cf5b2714b9f4a4310cdc4db8e`). The ILIVIR3 mark remains a separate brand asset, not project artwork.
+
+### Follow-up change inventory
+
+The 39-file implementation-and-capture commit addresses the approved catalogue expansion, English-default bilingual RTL/mobile refinements, localized metadata and pending Eggino wording, verified promotional artwork, and self-hosted fonts. The package version remains `11.5.1`; this branch update is not a release or deployment.
+
+**Application and tests:** `src/App.tsx`, `src/components/Seo.tsx`, `src/components/projects/ProjectCard.tsx`, `src/components/sections/AISystems.tsx`, `src/components/sections/FeaturedProjects.tsx`, `src/components/sections/Hero.tsx`, `src/data/projects.ts`, `src/pages/About.tsx`, `src/pages/ProjectDetails.tsx`, `src/pages/Projects.tsx`, `src/styles/globals.css`, `src/utils/projectSeo.ts`, and `tests/project-data.test.mjs`.
+
+**Documentation and site metadata:** `README.md`, `index.html`, `public/sitemap.xml`, `docs/handovers/2026-12-06-ilivir3-editorial-atelier.md`, `docs/sources/2026-12-06-ilivir3-portfolio-sources.md`, `docs/sources/2026-12-06-typeface-sources.md`, and `docs/superpowers/plans/2026-12-06-ilivir3-editorial-atelier.md`.
+
+**Fonts and approved imagery:** `public/fonts/OFL-BricolageGrotesque.txt`, `public/fonts/OFL-Vazirmatn.txt`, `public/fonts/vazirmatn-variable.woff2`, `public/images/portfolio/ilivir3-logo-web.webp`, `public/images/portfolio/ivai-bot-promo.jpg`, and `public/images/portfolio/void-ads-promo.jpg`.
+
+**Review captures:** the 13 PNGs under `.impeccable/review/follow-up-acceptance/`, with exact English desktop, Persian mobile, and 320px filenames listed below.
 
 ### Final checks
 
