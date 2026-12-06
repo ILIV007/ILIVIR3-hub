@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { SectionTitle } from "@components/ui/SectionTitle";
 import { GlassPanel } from "@components/ui/GlassPanel";
-import { socials, contactEmail } from "@data/socials";
+import { socials, contactEmail, contactEmailDisplay } from "@data/socials";
 import { Github, Youtube, Mail, Instagram, ExternalLink } from "lucide-react";
 import { TelegramIcon } from "@components/ui/TelegramIcon";
 import { useLang } from "@context/useLang";
@@ -44,7 +44,7 @@ export function Contact() {
                     {lang === "fa" ? "ایمیل" : "Email"}
                   </h3>
                   <p className="text-accent-cyan font-mono text-sm md:text-base break-all">
-                    {contactEmail}
+                    {contactEmailDisplay}
                   </p>
                   <p className="text-navy-400 text-xs mt-1">
                     {lang === "fa" ? "برای همکاری و سوالات" : "For collaboration & inquiries"}

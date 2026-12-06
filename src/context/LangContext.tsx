@@ -9,10 +9,8 @@ function getInitialLang(): Lang {
     const saved = localStorage.getItem(STORAGE_KEY) as Lang | null;
     if (saved === "en" || saved === "fa") return saved;
   } catch {
-    /* ignore */
+    /* ignore unavailable storage */
   }
-  const nav = navigator.language.toLowerCase();
-  if (nav.startsWith("fa") || nav.startsWith("persian")) return "fa";
   return "en";
 }
 
@@ -24,7 +22,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {
-      /* ignore */
+      /* ignore unavailable storage */
     }
   }, []);
 
@@ -34,7 +32,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
       try {
         localStorage.setItem(STORAGE_KEY, next);
       } catch {
-        /* ignore */
+        /* ignore unavailable storage */
       }
       return next;
     });
@@ -48,11 +46,9 @@ export function LangProvider({ children }: { children: ReactNode }) {
 
   const t = useCallback((en: string, fa: string) => (lang === "fa" ? fa : en), [lang]);
   const dir = lang === "fa" ? "rtl" : "ltr";
-
-  // Memoize the context value so consumers don't re-render on every location change
   const value: LangContextType = useMemo(
     () => ({ lang, setLang, toggleLang, t, dir }),
-    [lang, setLang, toggleLang, t, dir]
+    [lang, setLang, toggleLang, t, dir],
   );
 
   return <LangContext.Provider value={value}>{children}</LangContext.Provider>;

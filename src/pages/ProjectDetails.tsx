@@ -1,155 +1,119 @@
-import { useParams, Link, Navigate, useLocation } from "react-router-dom";
-import { motion } from "motion/react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, Github } from "lucide-react";
+import { Link, Navigate, useParams } from "react-router-dom";
 import { getProjectBySlug, projects } from "@data/projects";
-import { Badge } from "@components/ui/Badge";
-import { statusToBadgeVariant } from "@components/ui/badge-variants";
-import { Button } from "@components/ui/Button";
-import { GlassPanel } from "@components/ui/GlassPanel";
-import { Seo } from "@components/Seo";
-import { Github, ExternalLink, ArrowLeft, ArrowRight, Bot, Tag, Calendar } from "lucide-react";
-import { TelegramIcon } from "@components/ui/TelegramIcon";
 import { useLang } from "@context/useLang";
+import { TelegramIcon } from "@components/ui/TelegramIcon";
 
 export function ProjectDetails() {
   const { slug } = useParams<{ slug: string }>();
   const { lang, dir } = useLang();
-  const location = useLocation();
-  const project = getProjectBySlug(slug || "");
+  const project = getProjectBySlug(slug ?? "");
 
   if (!project) return <Navigate to="/404" replace />;
 
-  // Per-project SEO overrides the homepage defaults
-  const seoTitle = lang === "fa" ? project.titleFa : project.title;
-  const seoDesc = lang === "fa" ? project.shortDescFa : project.shortDesc;
-
-  const backIcon = dir === "rtl" ? <ArrowRight className="w-3.5 h-3.5" /> : <ArrowLeft className="w-3.5 h-3.5" />;
-  const breadcrumbSep = dir === "rtl" ? <ArrowRight className="w-3 h-3" /> : <ArrowLeft className="w-3 h-3" />;
-
-  const formatDate = (yyyymm: string) => {
-    if (!yyyymm) return "";
-    const [y, m] = yyyymm.split("-");
-    const monthIdx = parseInt(m, 10) - 1;
-    const monthsEn = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    const monthsFa = ["ژانویه", "فوریه", "مارس", "آوریل", "مه", "ژوئن", "ژوئیه", "اوت", "سپتامبر", "اکتبر", "نوامبر", "دسامبر"];
-    return lang === "fa" ? `${monthsFa[monthIdx]} ${y}` : `${monthsEn[monthIdx]} ${y}`;
-  };
+  const title = lang === "fa" ? project.titleFa : project.title;
+  const description = lang === "fa" ? project.descriptionFa : project.description;
+  const category = lang === "fa" ? project.categoryFa : project.category;
+  const tags = lang === "fa" ? project.tagsFa : project.tags;
+  const backArrow = dir === "rtl" ? <ArrowRight aria-hidden="true" /> : <ArrowLeft aria-hidden="true" />;
+  const related = projects.filter((item) => item.slug !== project.slug);
 
   return (
-    <main className="pt-20 pb-16 px-4">
-      <div className="max-w-3xl mx-auto">
-        <Seo title={seoTitle} description={seoDesc} path={location.pathname} />
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
-          {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-xs text-navy-600 mb-4 flex-wrap">
-            <Link to="/" className="hover:text-accent-cyan transition-colors">{lang === "fa" ? "خانه" : "Home"}</Link>
-            {breadcrumbSep}
-            <Link to="/projects" className="hover:text-accent-cyan transition-colors">{lang === "fa" ? "پروژه‌ها" : "Projects"}</Link>
-            {breadcrumbSep}
-            <span className="text-navy-400">{lang === "fa" ? project.titleFa : project.title}</span>
-          </div>
+    <main className="page-shell project-detail">
+      <nav className="breadcrumbs" aria-label={lang === "fa" ? "مسیر صفحه" : "Breadcrumb"}>
+        <Link to="/">{lang === "fa" ? "خانه" : "Home"}</Link>
+        <span aria-hidden="true">/</span>
+        <Link to="/projects">{lang === "fa" ? "پروژه‌ها" : "Projects"}</Link>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{title}</span>
+      </nav>
 
-          <GlassPanel glow="cyan">
-            {/* Header row: badges + version */}
-            <div className="flex flex-wrap items-center gap-2 mb-3 justify-between">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge variant={statusToBadgeVariant(project.status)}>{project.status}</Badge>
-                <Badge variant="info">{project.category}</Badge>
-              </div>
-              <div className="flex items-center gap-3 text-xs text-navy-500 font-mono">
-                {project.version && <span>v{project.version}</span>}
-                {project.released && (
-                  <span className="flex items-center gap-1">
-                    <Calendar className="w-3 h-3" />
-                    {formatDate(project.released)}
-                  </span>
-                )}
-              </div>
-            </div>
-
-            <h1 className="text-2xl md:text-3xl font-bold text-white mb-3">
-              {lang === "fa" ? project.titleFa : project.title}
-            </h1>
-            <p className="text-navy-300 text-base leading-relaxed mb-4">
-              {lang === "fa" ? project.descriptionFa : project.description}
+      <div className="project-detail__layout">
+        <div className="project-detail__copy">
+          <p className="project-detail__category">{category}</p>
+          <h1 className="display-heading">{title}</h1>
+          <p className="project-detail__description">{description}</p>
+          {project.sourceStatus === "pending" && (
+            <p className="project-verification-note" role="status">
+              {lang === "fa"
+                ? "هنوز منبع عمومی برای این مورد تأیید نشده است؛ جزئیات و پیوندهای بیرونی تا زمان راستی‌آزمایی نمایش داده نمی‌شوند."
+                : "No public source has been verified for this entry yet. Details and external links are intentionally omitted until one is available."}
             </p>
+          )}
+          {tags.length > 0 && (
+            <ul className="project-detail__tags" aria-label={lang === "fa" ? "موضوعات و فناوری‌ها" : "Topics and technologies"}>
+              {tags.map((tag) => <li key={tag}>{tag}</li>)}
+            </ul>
+          )}
 
-            {/* Tags */}
-            <div className="flex items-center gap-2 mb-4 flex-wrap">
-              <Tag className="w-3.5 h-3.5 text-navy-600" />
-              {project.tags.map((tag: string) => (
-                <span key={tag} className="text-xs px-2 py-0.5 rounded-md bg-white/5 text-navy-400 border border-white/5">
-                  {tag}
-                </span>
-              ))}
+          {(project.repository || project.site || project.telegramBot) && (
+            <div className="project-detail__actions">
+              {project.repository && (
+                <a className="atelier-button atelier-button--primary" href={project.repository} target="_blank" rel="noopener noreferrer">
+                  <Github aria-hidden="true" />
+                  {lang === "fa" ? "مشاهدهٔ مخزن" : "View repository"}
+                  <span className="sr-only"> — {title}</span>
+                  <ArrowUpRight aria-hidden="true" />
+                </a>
+              )}
+              {project.site && (
+                <a className="atelier-button atelier-button--quiet" href={project.site} target="_blank" rel="noopener noreferrer">
+                  <ExternalLink aria-hidden="true" />
+                  {lang === "fa" ? "وب‌سایت پروژه" : "Project site"}
+                  <span className="sr-only"> — {title}</span>
+                  <ArrowUpRight aria-hidden="true" />
+                </a>
+              )}
+              {project.telegramBot && (
+                <a className="atelier-button atelier-button--quiet" href={project.telegramBot} target="_blank" rel="noopener noreferrer">
+                  <TelegramIcon />
+                  {lang === "fa" ? "بازکردن ربات تلگرام" : "Open Telegram bot"}
+                  <span className="sr-only"> — {title}</span>
+                  <ArrowUpRight aria-hidden="true" />
+                </a>
+              )}
             </div>
+          )}
+        </div>
 
-            {/* Action buttons */}
-            <div className="flex flex-wrap gap-2">
-              {project.github && (
-                <Button href={project.github} icon={<Github className="w-3.5 h-3.5" />} size="sm">
-                  {lang === "fa" ? "گیت‌هاب" : "GitHub"}
-                </Button>
-              )}
-              {project.demo && (
-                <Button variant="outline" href={project.demo} icon={<ExternalLink className="w-3.5 h-3.5" />} size="sm">
-                  {lang === "fa" ? "دمو" : "Demo"}
-                </Button>
-              )}
-              {project.telegram && (
-                <Button variant="secondary" href={project.telegram} icon={<TelegramIcon className="w-3.5 h-3.5" />} size="sm">
-                  {lang === "fa" ? "تلگرام" : "Telegram"}
-                </Button>
-              )}
+        <figure className="project-detail__art">
+          {project.image ? (
+            <img
+              className={project.imageFit === "contain" ? "is-contained" : undefined}
+              src={project.image}
+              alt={lang === "fa" ? project.imageAltFa ?? "" : project.imageAlt ?? ""}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+            />
+          ) : (
+            <div className="project-detail__pending-media">
+              <p>{lang === "fa" ? "رسانه‌ای برای این مورد اضافه نشده است." : "No project media is included for this entry."}</p>
             </div>
-          </GlassPanel>
+          )}
+          {project.mediaNote ? (
+            <figcaption>{lang === "fa" ? project.mediaNoteFa ?? project.mediaNote : project.mediaNote}</figcaption>
+          ) : project.sourceStatus === "pending" ? (
+            <figcaption>{lang === "fa" ? "تا زمان تأیید منبع، تصویر یا جزئیات افزوده نمی‌شود." : "No image or detail is added until a source is verified."}</figcaption>
+          ) : null}
+        </figure>
+      </div>
 
-          {/* Back button */}
-          <div className="mt-6">
-            <Button to="/projects" variant="ghost" icon={backIcon} size="sm">
-              {lang === "fa" ? "بازگشت به پروژه‌ها" : "Back to Projects"}
-            </Button>
-          </div>
-
-          {/* Related projects (same category, excluding current) */}
-          <RelatedProjects currentSlug={project.slug} category={project.category} />
-        </motion.div>
+      <div className="project-detail__bottom">
+        <Link to="/projects" className="text-link">
+          {backArrow}
+          {lang === "fa" ? "بازگشت به همهٔ پروژه‌ها" : "Back to all projects"}
+        </Link>
+        <div className="related-projects" aria-label={lang === "fa" ? "پروژه‌های دیگر" : "More projects"}>
+          <p>{lang === "fa" ? "پروژه‌های دیگر" : "More projects"}</p>
+          {related.map((item) => (
+            <Link key={item.id} to={`/project/${item.slug}`}>
+              {lang === "fa" ? item.titleFa : item.title}
+              <ArrowUpRight aria-hidden="true" />
+            </Link>
+          ))}
+        </div>
       </div>
     </main>
-  );
-}
-
-function RelatedProjects({ currentSlug, category }: { currentSlug: string; category: string }) {
-  const { lang } = useLang();
-  const related = projects.filter((p) => p.category === category && p.slug !== currentSlug).slice(0, 3);
-
-  if (related.length === 0) return null;
-
-  return (
-    <div className="mt-10">
-      <h3 className="text-sm font-bold text-white mb-3 flex items-center gap-2">
-        <Bot className="w-4 h-4 text-accent-cyan" />
-        {lang === "fa" ? "پروژه‌های مرتبط" : "Related Projects"}
-      </h3>
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        {related.map((p) => (
-          <Link
-            key={p.id}
-            to={`/project/${p.slug}`}
-            className="block p-3 rounded-lg border border-white/5 bg-white/[0.02] hover:border-accent-cyan/20 hover:bg-white/[0.04] transition-all group"
-          >
-            <div className="flex items-center justify-between mb-1">
-              <Badge variant={statusToBadgeVariant(p.status)}>{p.status}</Badge>
-              {p.version && <span className="text-[10px] text-navy-500 font-mono">v{p.version}</span>}
-            </div>
-            <h4 className="text-sm font-semibold text-white group-hover:text-accent-cyan transition-colors mb-1">
-              {lang === "fa" ? p.titleFa : p.title}
-            </h4>
-            <p className="text-xs text-navy-500 line-clamp-2">
-              {lang === "fa" ? p.shortDescFa : p.shortDesc}
-            </p>
-          </Link>
-        ))}
-      </div>
-    </div>
   );
 }

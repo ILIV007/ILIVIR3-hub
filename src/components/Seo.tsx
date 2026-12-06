@@ -9,15 +9,17 @@ interface SeoProps {
 
 const BASE_URL = "https://ilivir3.pages.dev";
 const SITE_NAME = "ILIVIR3";
+const DEFAULT_TITLE = "Software projects & digital resources";
+const DEFAULT_DESCRIPTION = "Portfolio of ILIV007: public projects across Telegram AI, browser tools, and agent resources, plus Eggino awaiting source verification.";
 
 function updateMeta(name: string, content: string, attr: "name" | "property" = "name") {
-  let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${name}"]`);
-  if (!el) {
-    el = document.createElement("meta");
-    el.setAttribute(attr, name);
-    document.head.appendChild(el);
+  let element = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${name}"]`);
+  if (!element) {
+    element = document.createElement("meta");
+    element.setAttribute(attr, name);
+    document.head.appendChild(element);
   }
-  el.setAttribute("content", content);
+  element.setAttribute("content", content);
 }
 
 function updateCanonical(href: string) {
@@ -40,7 +42,7 @@ const jsonLd = {
   "@type": "WebSite",
   name: SITE_NAME,
   url: BASE_URL,
-  description: "AI Systems, Open Source & Experimental Tech by ILIV007",
+  description: DEFAULT_DESCRIPTION,
   inLanguage: ["en", "fa"],
   author: {
     "@type": "Person",
@@ -61,11 +63,6 @@ function injectJsonLd() {
   script.textContent = JSON.stringify(jsonLd);
 }
 
-/**
- * Lightweight client-side SEO manager.
- * Updates document title, meta description, canonical URL, and OG/Twitter tags
- * whenever the route or language changes. Also injects JSON-LD structured data once.
- */
 export function Seo({ title, description, path = "" }: SeoProps) {
   const { lang } = useLang();
 
@@ -74,14 +71,9 @@ export function Seo({ title, description, path = "" }: SeoProps) {
   }, []);
 
   useEffect(() => {
-    const fullTitle = title ? `${title} — ${SITE_NAME}` : `${SITE_NAME} — Tech Command Center`;
+    const fullTitle = `${title || DEFAULT_TITLE} — ${SITE_NAME}`;
     document.title = fullTitle;
-    // Note: <html lang> and <html dir> are managed by LangContext — don't set them here.
-
-    const desc =
-      description ||
-      "AI Systems, Open Source & Experimental Tech by ILIV007 — central hub for the ILIVIR3 Telegram bot ecosystem.";
-
+    const desc = description || DEFAULT_DESCRIPTION;
     updateMeta("description", desc);
     updateMeta("og:title", fullTitle, "property");
     updateMeta("og:description", desc, "property");

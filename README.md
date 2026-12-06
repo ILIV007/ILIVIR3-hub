@@ -1,206 +1,151 @@
-# 🌐 ILIVIR3 HUB
+# ILIVIR3 — Software Projects & Digital Resources
 
-**The Central Portal for ILIVIR3 Telegram Bot & Projects**
+**A bilingual portfolio by ILIV007.**
 
 [![Cloudflare Pages](https://img.shields.io/badge/Cloudflare-F69652?style=for-the-badge&logo=cloudflare&logoColor=white)](https://pages.cloudflare.com/)
-[![Telegram Bot](https://img.shields.io/badge/Telegram-ILIVIR3-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/ILIVIR3)
 [![GitHub](https://img.shields.io/badge/GitHub-ILIV007-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ILIV007/ILIVIR3-hub)
 ![Version](https://img.shields.io/badge/Version-11.5.1-blue?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
 ---
 
-## 📖 Overview
+## Overview
 
-**ILIVIR3 HUB** is a modern, responsive web portal that serves as the central gateway for the ILIVIR3 Telegram Bot ecosystem. Built as a single-page application and deployed on Cloudflare Pages, it provides a unified interface to access bot features, explore connected projects, and discover all resources in one place.
+ILIVIR3 is the portfolio of ILIV007. It presents four project entries—Eggino, IVAI Bot, Void Ads, and Prime Agent—alongside Services, About, and Contact pages. English is the first-visit default; Persian is available with right-to-left layout and a saved language choice.
 
-Designed with a focus on speed, accessibility, and bilingual support (English / فارسی), the hub acts as a bridge between the Telegram bot and its users, offering quick access to documentation, live demos, and project showcases.
+The site is a React single-page application. Its current route set is Home (`/`), Projects (`/projects`), Project Details (`/project/:slug`), Services (`/services`), About (`/about`), and Contact (`/contact`).
 
----
+## Current portfolio
 
-## ✨ Key Features
+- **Eggino** — details are pending public-source verification. It is intentionally shown without project claims, imagery, or an external link until a source is supplied.
+- **IVAI Bot** — a Telegram AI assistant documented by its [public repository](https://github.com/ILIV007/IVAI-bot) and [bot page](https://t.me/IVAI_Llm_bot).
+- **Void Ads** — a browser-extension project documented by its [public repository](https://github.com/ILIV007/Void-ads) and [project site](https://iliv007.github.io/Void-ads/).
+- **Prime Agent** — a curated agent-skill collection with a [public repository](https://github.com/ILIV007/Prime-agent) and [project site](https://iliv007.github.io/Prime-agent/). The portfolio artwork is conceptual, not a product screenshot.
 
-- **🔗 Centralized Access:** Single entry point for all ILIVIR3 bot features and related projects
-- **📱 Fully Responsive:** Optimized for desktop, tablet, and mobile devices
-- **⚡ Lightning Fast:** Static SPA with code-splitting and Cloudflare's global edge network
-- **🎨 Modern UI:** Glassmorphism design with smooth animations and a 3D hero scene
-- **🌍 Bilingual:** English and Persian (Farsi) with full RTL support and persisted language preference
-- **🌙 Dark Mode:** Built-in dark theme optimized for low-light viewing
-- **♿ Accessible:** ARIA labels, keyboard navigation, and `prefers-reduced-motion` support
-- **🔍 SEO-Ready:** Open Graph, Twitter Card, canonical URL, sitemap.xml, robots.txt
+The source record for these entries, including the limits of what has been verified, is in [the portfolio sources document](docs/sources/2026-12-06-ilivir3-portfolio-sources.md).
 
----
+## Key features
 
-## 🛠️ Tech Stack
+- Four curated portfolio entries with bilingual project cards and detail pages.
+- English-first English/Persian copy, persistent language selection, and RTL support.
+- Responsive editorial layout, keyboard-accessible navigation, and reduced-motion support.
+- Deferred Three.js hero artwork with a static poster fallback for mobile, reduced motion, and unsupported WebGL.
+- Route-specific page titles and descriptions, canonical URLs, Open Graph metadata, `sitemap.xml`, and a web app manifest.
+
+## Technology
 
 - **Framework:** React 19 + TypeScript 5
-- **Build Tool:** Vite 6
-- **Styling:** Tailwind CSS v4 (CSS-first `@theme` config)
-- **3D:** Three.js + @react-three/fiber + @react-three/drei
-- **Animation:** Motion (Framer Motion)
-- **Icons:** lucide-react
+- **Build tool:** Vite 6
+- **Styling:** Tailwind CSS 4
+- **3D:** Three.js + `@react-three/fiber`
+- **Animation:** Motion
+- **Icons:** `lucide-react`
 - **Routing:** React Router 7
-- **Hosting:** Cloudflare Pages (global CDN)
+- **Hosting target:** Cloudflare Pages
 
----
+## Local development
 
-## 🚀 Local Development
+### Requirements
 
-### Prerequisites
-
-- Node.js 18+
-- npm (or pnpm / yarn)
+- Node.js 20.x or 22+ (the repository pins Node 20 in `.nvmrc`; the current dependency lock requires Node 20 or 22+).
+- npm
 
 ### Setup
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/ILIV007/ILIVIR3-hub.git
-   cd ILIVIR3-hub
-   ```
+```bash
+git clone https://github.com/ILIV007/ILIVIR3-hub.git
+cd ILIVIR3-hub
+npm install
+npm run dev
+```
 
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+Open `http://localhost:5173`.
 
-3. **Start the dev server:**
-   ```bash
-   npm run dev
-   ```
-
-4. **Open in your browser:**
-   Visit `http://localhost:5173`
-
-### Build
+### Build and checks
 
 ```bash
-npm run build      # Type-check + production build to /dist
+npm run build      # Type-check and production build to /dist
 npm run preview    # Preview the production build locally
 npm run typecheck  # Type-check only
+npm run lint       # ESLint
 ```
 
----
+## Deployment
 
-## 🌍 Deployment
+The repository is configured to deploy to Cloudflare Pages when changes are pushed to the `main` branch. The following are the existing manual deployment instructions; this Phase 1 work has not been deployed.
 
-The site is automatically deployed to Cloudflare Pages on every push to the `main` branch.
-
-### Manual Deployment
-
-1. **Install Wrangler CLI:**
-   ```bash
-   npm install -g wrangler
-   ```
-
-2. **Login to Cloudflare:**
-   ```bash
-   wrangler login
-   ```
-
-3. **Build and deploy:**
-   ```bash
-   npm run build
-   wrangler pages deploy dist
-   ```
-
----
-
-## 📂 Project Structure
-
-```
-ILIVIR3-hub/
-├── public/
-│   ├── _headers              # Security & cache headers
-│   ├── _redirects            # SPA fallback
-│   ├── _routes.json          # Cloudflare Pages routes
-│   ├── favicon.svg           # Branded SVG favicon
-│   ├── og-image.svg          # Open Graph preview image
-│   ├── robots.txt
-│   ├── sitemap.xml
-│   └── site.webmanifest
-├── src/
-│   ├── components/
-│   │   ├── ui/              (Button, Card, Badge, SectionTitle, GlassPanel)
-│   │   ├── layout/          (Navbar, Footer, ScrollProgress)
-│   │   ├── sections/        (Hero, FeaturedProjects, AISystems, TechFeed, Timeline, TelegramCTA, GitHubCTA, DonateCTA, Contact)
-│   │   ├── three/           (AICore, Void, HeroScene)
-│   │   └── ErrorBoundary.tsx
-│   ├── context/             (LangContext — bilingual en/fa with RTL + persistence)
-│   ├── data/                (projects, socials, techFeed, timeline)
-│   ├── hooks/               (usePrefersReducedMotion, useInView)
-│   ├── pages/               (Home, Projects, ProjectDetails, Lab, NotFound)
-│   ├── styles/              (globals.css — Tailwind v4 @theme + animations)
-│   ├── App.tsx              (Routes with lazy-loaded secondary pages)
-│   └── main.tsx
-├── index.html               (Meta, OG tags, fonts)
-├── package.json
-├── vite.config.ts           (Code-splitting: react/three/motion/icons vendors)
-├── tsconfig.json
-├── wrangler.toml
-└── README.md
+```bash
+npm install -g wrangler
+wrangler login
+npm run build
+wrangler pages deploy dist
 ```
 
----
+## Project structure
 
-## 🌐 Bilingual Support
+```text
+public/                  Static site metadata, fonts, and portfolio media
+src/
+  components/layout/      Shared navigation, footer, and scroll progress
+  components/projects/   Project cards
+  components/sections/   Home-page sections and the static artwork poster
+  components/three/      Deferred Three.js hero scene
+  context/                English/Persian language state
+  data/                   Curated project and social-link data
+  hooks/                  Viewport and reduced-motion hooks
+  pages/                  Home, Projects, Project Details, Services, About,
+                          Contact, and NotFound routes
+  styles/                 Tailwind theme and application styles
+index.html                Base document metadata
+package.json              Scripts and runtime requirements
+vite.config.ts            Build and code-splitting configuration
+```
 
-The site supports English and Persian (Farsi) with full RTL layout:
+Some legacy components and data files remain in the source tree, but they are not mounted by the active route set above.
 
-- Click the **Globe / FA-EN** button in the navbar to toggle.
-- Your preference is persisted to `localStorage`.
-- The `<html lang>` and `<html dir>` attributes update automatically.
-- Persian text uses the **Vazirmatn** font for proper rendering.
+## Project attribution
 
----
+`src/data/projects.ts` supports optional `ownership` (`"solo"` or `"shared"`) and `contributors` (confirmed names with optional roles). Both fields remain absent from current project records; add them to an individual record only when the attribution is confirmed. Do not infer contributors from repository metadata, add placeholder names or roles, or imply a team in public copy. This is project metadata only, not a team-management feature.
 
-## ⚡ Performance Notes
+## Language and accessibility
 
-- **Code-splitting:** Three.js, React, Motion, and icons are split into separate vendor chunks.
-- **Lazy routes:** Secondary pages (`/projects`, `/project/:slug`, `/lab`) are lazy-loaded.
-- **Lazy 3D:** The hero 3D scene mounts only when scrolled into view (and only on `lg+` screens).
-- **Reduced motion:** When `prefers-reduced-motion: reduce` is set, the 3D scene uses on-demand frame rendering.
-- **Caching:** Static assets get long-lived `immutable` cache headers via `public/_headers`.
+- English is shown on a first visit; an explicitly selected language is saved in `localStorage`.
+- The language control switches between English and Persian and updates the document's `lang` and `dir` attributes.
+- Persian content uses right-to-left layout and the Vazirmatn font.
+- The interface includes keyboard navigation and reduced-motion behavior; the 3D scene is not loaded for mobile or reduced-motion contexts.
 
----
+## Performance notes
 
-## 🔗 Related Projects
+- React, Motion, icons, and Three.js are separated into build chunks; secondary routes are lazy-loaded.
+- The hero scene is deferred until it is useful, while the poster remains visible if WebGL is unavailable or reduced motion is requested.
+- Static assets use the cache rules in `public/_headers`.
 
-- **[IVAI Bot](https://t.me/IVAI_Llm_bot)** — AI-powered Telegram bot using Gemini
-- **[TradeAgent IV](https://t.me/Trade_Agent_IV_bot)** — AI trading analysis bot
-- **[Arkeen Serpent](https://arkeen-serpent.pages.dev/)** — Space-themed Snake game (Telegram Mini App)
-- **[Donate Platform](https://donate-iv.pages.dev/)** — Crypto donation page (BTC, BNB, USDT, TRX)
+## Contact
 
----
-
-## 🤝 Contributing
-
-Contributions are welcome! If you have suggestions for improvements or new features:
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
----
-
-## 📜 License
-
-Distributed under the MIT License. See `LICENSE` for more information.
-
----
-
-## 📬 Contact
-
-- **Telegram Bot:** [@ILIVIR3](https://t.me/ILIVIR3)
-- **Live Site:** [ilivir3.pages.dev](https://ilivir3.pages.dev/)
+- **Portfolio:** [ilivir3.pages.dev](https://ilivir3.pages.dev/)
+- **Contact page:** [ilivir3.pages.dev/contact](https://ilivir3.pages.dev/contact)
 - **GitHub:** [@ILIV007](https://github.com/ILIV007)
-- **Email:** iliv007@proton.me
+- **Email:** [iliv007@proton.me](mailto:iliv007@proton.me)
+- **Telegram:** [@ILIVIR3](https://t.me/ILIVIR3)
 
----
+## Contributing
 
-## 📦 Changelog
+Contributions are welcome. Fork the repository, create a feature branch, make your changes, and open a pull request.
+
+## License
+
+Distributed under the MIT License. See `LICENSE` for details.
+
+## Changelog
+
+The entries below v11.5.1 are historical release notes. They describe earlier repository states and do not define the current route or project inventory above.
+
+### v11.5.1 — Editorial Atelier portfolio
+
+- Reframed the site as a bilingual portfolio across Home, Projects, Project Details, Services, About, and Contact.
+- Replaced the current showcase with Eggino (pending verification), IVAI Bot, Void Ads, and Prime Agent.
+- Refreshed shared navigation, project presentation, route metadata, sitemap, web manifest, and Open Graph artwork.
+- Added a static poster fallback behind the deferred hero artwork.
 
 ### v11.4.0 — Bug fixes from full code audit
 
@@ -302,20 +247,18 @@ Major refactor focused on bug fixes, dead-code removal, performance, accessibili
 - Security headers expanded in `public/_headers`
 - Cache headers tuned for static assets
 
----
-
-## 🗺️ Roadmap
+## Roadmap
 
 - [ ] Real-time GitHub stats integration (live stars / commits / forks)
 - [ ] Blog / articles section
 - [ ] Dark / light theme toggle
-- [ ] Multilingual expansion beyond en/fa
+- [ ] Multilingual expansion beyond English/Persian
 - [ ] PWA offline support
 
 ---
 
 <div align="center">
-  <i>ILIVIR3 HUB · Your Gateway to Intelligent Telegram Bots</i>
+  <i>ILIVIR3 · Software projects &amp; digital resources</i>
   <br>
   <b>Visit:</b> <a href="https://ilivir3.pages.dev/">ilivir3.pages.dev</a>
 </div>

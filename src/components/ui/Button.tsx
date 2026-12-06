@@ -15,7 +15,6 @@ interface BaseProps {
 interface AnchorProps extends BaseProps {
   href: string;
   onClick?: MouseEventHandler<HTMLAnchorElement>;
-  /** Treat the href as an in-page anchor (e.g. "#projects"). Internal routes use `to`. */
   internal?: boolean;
 }
 
@@ -32,30 +31,30 @@ interface ButtonProps extends BaseProps {
   disabled?: boolean;
 }
 
-const base =
-  "inline-flex items-center justify-center gap-2 font-medium rounded-lg transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan/50 disabled:opacity-50 disabled:cursor-not-allowed";
+type ButtonPropsUnion = AnchorProps | LinkProps | ButtonProps;
+
+const base = "inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan/70 focus-visible:ring-offset-2 focus-visible:ring-offset-deep-navy disabled:cursor-not-allowed disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-accent-cyan text-deep-navy hover:bg-accent-cyan/90 shadow-[0_0_20px_-8px_rgba(0,229,255,0.5)]",
-  outline: "border border-accent-cyan/30 text-accent-cyan hover:bg-accent-cyan/10",
-  secondary: "bg-white/5 text-white border border-white/10 hover:bg-white/10",
-  ghost: "text-navy-400 hover:text-white hover:bg-white/5",
+  primary: "border border-accent-cyan bg-accent-cyan text-deep-navy hover:border-[#98f4e6] hover:bg-[#98f4e6]",
+  outline: "border border-accent-cyan/60 text-accent-cyan hover:bg-accent-cyan/10",
+  secondary: "border border-white/15 bg-white/5 text-white hover:bg-white/10",
+  ghost: "text-navy-300 hover:bg-white/5 hover:text-white",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "px-3 py-1.5 text-xs",
-  md: "px-4 py-2 text-sm",
-  lg: "px-6 py-3 text-base",
+  sm: "min-h-10 px-3 text-sm",
+  md: "min-h-11 px-4 text-sm",
+  lg: "min-h-12 px-5 text-base",
 };
 
 function classes(variant: Variant, size: Size, className?: string) {
   return `${base} ${variants[variant]} ${sizes[size]} ${className || ""}`;
 }
 
-export function Button(props: AnchorProps | LinkProps | ButtonProps) {
+export function Button(props: ButtonPropsUnion) {
   const { children, variant = "primary", size = "md", icon, className } = props;
 
-  // Internal router link
   if ("to" in props && props.to !== undefined) {
     const { to, onClick } = props as LinkProps;
     return (
@@ -66,24 +65,18 @@ export function Button(props: AnchorProps | LinkProps | ButtonProps) {
     );
   }
 
-  // Anchor (external URL, mailto, tel, or in-page hash)
   if ("href" in props && props.href !== undefined) {
     const { href, onClick, internal } = props as AnchorProps;
     const isExternal = !internal && (href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:"));
     const isHash = href.startsWith("#");
+    const anchorProps = isExternal ? { target: "_blank" as const, rel: "noopener noreferrer" } : {};
 
-    const anchorProps = isExternal
-      ? { target: "_blank" as const, rel: "noopener noreferrer" }
-      : {};
-
-    const handleClick: MouseEventHandler<HTMLAnchorElement> = (e) => {
+    const handleClick: MouseEventHandler<HTMLAnchorElement> = (event) => {
       if (isHash) {
-        e.preventDefault();
-        const id = href.slice(1);
-        const el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        event.preventDefault();
+        document.getElementById(href.slice(1))?.scrollIntoView({ behavior: "smooth", block: "start" });
       }
-      onClick?.(e);
+      onClick?.(event);
     };
 
     return (
@@ -94,7 +87,6 @@ export function Button(props: AnchorProps | LinkProps | ButtonProps) {
     );
   }
 
-  // Plain button
   const { onClick, type = "button", disabled } = props as ButtonProps;
   return (
     <button type={type} onClick={onClick} disabled={disabled} className={classes(variant, size, className)}>
