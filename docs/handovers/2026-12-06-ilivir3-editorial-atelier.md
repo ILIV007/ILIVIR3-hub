@@ -8,7 +8,7 @@ The initial full Ponytail review found that Persian Eggino route metadata fell t
 
 ## Preview and screenshots
 
-- Historical Phase 1 built preview (verified HTTP 200 at that time; not follow-up acceptance evidence): https://4176-ide77yjn11wuyr9jm4mif-35fa7248.us2.manus.computer
+- Historical Phase 1 built preview (verified HTTP 200 at that time; not follow-up acceptance evidence): its temporary sandbox endpoint is historical and is not the current review target.
 - Historical local development endpoint (not the current preview): `http://127.0.0.1:5173/`.
 - The Phase 1 local endpoint and built-preview forwarding sweep were checked during earlier development. The historical sweep returned HTTP 200 for 10 route variants, with expected titles, canonical URLs, and `og:url` values; it does not cover the expanded repository list or new responsive acceptance matrix.
 
@@ -180,7 +180,7 @@ Historical Phase 1 verification in the feature worktree before the expanded cata
 - `npm run lint`, `npm run typecheck`, `npm run build`, and `git diff --check` — all passed.
 - The production build retains the known advisory: the Three.js vendor chunk is 873.19 kB, above Vite’s 700 kB warning threshold.
 - Historical Phase 1 browser QA covered six routes and Persian mobile. Its 1440×1000 capture showed the hero at 820 px and Selected Work beginning at y=917; the Persian 390×844 capture had no horizontal overflow. These checks predate the current follow-up and do not establish its browser acceptance.
-- The Phase 1 built preview returned HTTP 200 at `https://4176-ide77yjn11wuyr9jm4mif-35fa7248.us2.manus.computer` at that time. It is not the current follow-up preview and must not be treated as proof that it serves the latest output.
+- The Phase 1 built preview returned HTTP 200 at the time. Its temporary endpoint is not recorded because it is historical and does not serve the current follow-up output.
 
 No merge or deployment was performed. Cloudflare, production, and secrets were not changed.
 
@@ -244,7 +244,7 @@ The 39-file implementation-and-capture commit addresses the approved catalogue e
 - `npm audit` exits 1: 8 development-dependency package entries, 7 moderate and 1 critical. No audit fix or dependency update was applied.
 - Browser acceptance against the rebuilt preview: 56 route checks, 13 screenshots, all 18 verified project detail routes in English and Persian, and Eggino detail in both languages; zero overflow at 320, 360, 390, 430, 768, 1024, and 1440 px; no page errors, console errors, or failed requests. All 11 functional checks passed, including the corrected English Eggino pending-status copy, filters, contact/project links, mobile menu focus/escape behavior, language persistence, local fonts, reduced-motion/mobile 3D deferral, and WebGL poster fallback.
 - A separate browser check confirmed Eggino's rendered `<meta name="description">` is English in English mode and Persian in Persian mode. The local unit regression test also evaluates the same metadata helper in both languages.
-- Local preview: `http://127.0.0.1:4190/`. Forwarded review preview: `https://4190-ide77yjn11wuyr9jm4mif-35fa7248.us2.manus.computer/`. After the final rebuild, local `/`, local `/project/eggino`, and forwarded `/` each returned HTTP 200.
+- After the final rebuild, local `/`, local `/project/eggino`, and the temporary forwarded preview root each returned HTTP 200. Those preview endpoints are sandbox-only, not stable public links; use the branch and its committed captures in [PR #1](https://github.com/ILIV007/ILIVIR3-hub/pull/1) for review.
 - Impeccable's detector was run once on 12 changed UI files, using regex checks; parsed-page checks were skipped. It was not rerun. The screenshots were manually reviewed, including crops of Persian Projects after the missing-artwork-copy fix.
 - The final full Ponytail review found no must-fix defects. Its one should-fix—English Projects text implying Eggino's source was verified—has been corrected and browser-asserted. The optional `pending` CSS class naming note remains deferred; it affects layout selectors only and does not mislabel sparse verified cards.
 
