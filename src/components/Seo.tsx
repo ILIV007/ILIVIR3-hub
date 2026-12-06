@@ -10,7 +10,8 @@ interface SeoProps {
 const BASE_URL = "https://ilivir3.pages.dev";
 const SITE_NAME = "ILIVIR3";
 const DEFAULT_TITLE = "Software projects & digital resources";
-const DEFAULT_DESCRIPTION = "Portfolio of ILIV007: public projects across Telegram AI, browser tools, and agent resources, plus Eggino awaiting source verification.";
+const DEFAULT_DESCRIPTION =
+  "A portfolio by ILIV007 featuring projects linked to 18 checked public repositories, plus Eggino listed by name only while source verification is pending.";
 
 function updateMeta(name: string, content: string, attr: "name" | "property" = "name") {
   let element = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${name}"]`);

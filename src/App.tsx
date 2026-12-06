@@ -9,9 +9,12 @@ import { Seo } from "@components/Seo";
 import { useLang } from "@context/useLang";
 import { getProjectBySlug } from "@data/projects";
 import { decodeProjectSlug, normalizeRoutePath } from "./utils/routeMetadata";
+import { getProjectRouteMetadata } from "./utils/projectSeo";
 
 const Projects = lazy(() => import("@pages/Projects").then((module) => ({ default: module.Projects })));
-const ProjectDetails = lazy(() => import("@pages/ProjectDetails").then((module) => ({ default: module.ProjectDetails })));
+const ProjectDetails = lazy(() =>
+  import("@pages/ProjectDetails").then((module) => ({ default: module.ProjectDetails })),
+);
 const Services = lazy(() => import("@pages/Services").then((module) => ({ default: module.Services })));
 const About = lazy(() => import("@pages/About").then((module) => ({ default: module.About })));
 const Contact = lazy(() => import("@pages/Contact").then((module) => ({ default: module.Contact })));
@@ -20,23 +23,28 @@ const NotFound = lazy(() => import("@pages/NotFound").then((module) => ({ defaul
 const routeMeta: Record<string, { title: string; description: string }> = {
   "/": {
     title: "Software projects & digital resources",
-    description: "The portfolio of ILIV007: a Telegram AI assistant, browser-extension project, agent-skill collection, and Eggino listing pending source verification.",
+    description:
+      "A portfolio by ILIV007 featuring selected projects linked to 18 checked public repositories, plus Eggino listed by name only pending verification.",
   },
   "/projects": {
     title: "Projects",
-    description: "Explore three public project sources and one entry, Eggino, clearly marked pending verification.",
+    description:
+      "Explore 18 projects linked to checked public repositories, with Eggino clearly listed as pending source verification.",
   },
   "/services": {
     title: "Ways to collaborate",
-    description: "Explore collaboration areas reflected in public projects across Telegram AI, browser tools, and agent resources.",
+    description:
+      "Explore collaboration areas reflected in ILIV007's public software, automation, AI, browser-tool, and research projects.",
   },
   "/about": {
     title: "About ILIVIR3",
-    description: "Learn about ILIVIR3, the portfolio of ILIV007, and the public sources behind its project listings.",
+    description:
+      "Learn about ILIVIR3, the portfolio of ILIV007, and the public sources behind its project listings.",
   },
   "/contact": {
     title: "Contact",
-    description: "Contact ILIVIR3 about a collaboration idea, a public project, or a professional connection.",
+    description:
+      "Contact ILIVIR3 about a collaboration idea, a public project, or a professional connection.",
   },
   "/404": {
     title: "Page not found",
@@ -46,16 +54,19 @@ const routeMeta: Record<string, { title: string; description: string }> = {
 
 function CurrentRouteSeo() {
   const location = useLocation();
+  const { lang } = useLang();
   const detailMatch = location.pathname.match(/^\/project\/([^/]+)\/?$/);
   const slug = detailMatch ? decodeProjectSlug(detailMatch[1]) : undefined;
   const project = slug ? getProjectBySlug(slug) : undefined;
   const meta = project
-    ? { title: project.title, description: project.description }
+    ? getProjectRouteMetadata(project, lang)
     : detailMatch
       ? routeMeta["/404"]
-      : routeMeta[normalizeRoutePath(location.pathname)] ?? routeMeta["/404"];
+      : (routeMeta[normalizeRoutePath(location.pathname)] ?? routeMeta["/404"]);
 
-  return <Seo title={meta.title} description={meta.description} path={normalizeRoutePath(location.pathname)} />;
+  return (
+    <Seo title={meta.title} description={meta.description} path={normalizeRoutePath(location.pathname)} />
+  );
 }
 
 function PageFallback() {
@@ -83,13 +94,62 @@ export default function App() {
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/projects" element={<LazyPage><Projects /></LazyPage>} />
-        <Route path="/project/:slug" element={<LazyPage><ProjectDetails /></LazyPage>} />
-        <Route path="/services" element={<LazyPage><Services /></LazyPage>} />
-        <Route path="/about" element={<LazyPage><About /></LazyPage>} />
-        <Route path="/contact" element={<LazyPage><Contact /></LazyPage>} />
-        <Route path="/404" element={<LazyPage><NotFound /></LazyPage>} />
-        <Route path="*" element={<LazyPage><NotFound /></LazyPage>} />
+        <Route
+          path="/projects"
+          element={
+            <LazyPage>
+              <Projects />
+            </LazyPage>
+          }
+        />
+        <Route
+          path="/project/:slug"
+          element={
+            <LazyPage>
+              <ProjectDetails />
+            </LazyPage>
+          }
+        />
+        <Route
+          path="/services"
+          element={
+            <LazyPage>
+              <Services />
+            </LazyPage>
+          }
+        />
+        <Route
+          path="/about"
+          element={
+            <LazyPage>
+              <About />
+            </LazyPage>
+          }
+        />
+        <Route
+          path="/contact"
+          element={
+            <LazyPage>
+              <Contact />
+            </LazyPage>
+          }
+        />
+        <Route
+          path="/404"
+          element={
+            <LazyPage>
+              <NotFound />
+            </LazyPage>
+          }
+        />
+        <Route
+          path="*"
+          element={
+            <LazyPage>
+              <NotFound />
+            </LazyPage>
+          }
+        />
       </Routes>
       <Footer />
     </div>

@@ -11,22 +11,40 @@
 
 ## Overview
 
-ILIVIR3 is the portfolio of ILIV007. It presents four project entries—Eggino, IVAI Bot, Void Ads, and Prime Agent—alongside Services, About, and Contact pages. English is the first-visit default; Persian is available with right-to-left layout and a saved language choice.
+ILIVIR3 is the portfolio of ILIV007. It presents 18 projects linked to public repositories checked for this catalogue, plus Eggino by name only while its source remains pending verification. English is the first-visit default; Persian is available with right-to-left layout and a saved language choice.
 
 The site is a React single-page application. Its current route set is Home (`/`), Projects (`/projects`), Project Details (`/project/:slug`), Services (`/services`), About (`/about`), and Contact (`/contact`).
 
 ## Current portfolio
 
-- **Eggino** — details are pending public-source verification. It is intentionally shown without project claims, imagery, or an external link until a source is supplied.
-- **IVAI Bot** — a Telegram AI assistant documented by its [public repository](https://github.com/ILIV007/IVAI-bot) and [bot page](https://t.me/IVAI_Llm_bot).
-- **Void Ads** — a browser-extension project documented by its [public repository](https://github.com/ILIV007/Void-ads) and [project site](https://iliv007.github.io/Void-ads/).
-- **Prime Agent** — a curated agent-skill collection with a [public repository](https://github.com/ILIV007/Prime-agent) and [project site](https://iliv007.github.io/Prime-agent/). The portfolio artwork is conceptual, not a product screenshot.
+The catalogue contains 18 projects linked to the following public repositories, plus one name-only item awaiting a source:
 
-The source record for these entries, including the limits of what has been verified, is in [the portfolio sources document](docs/sources/2026-12-06-ilivir3-portfolio-sources.md).
+- **Arkeen Serpent** — a space-themed Snake-style arcade game and Telegram Mini App: [repository](https://github.com/ILIV007/arkeen-serpent), [public game](https://arkeen-serpent.pages.dev/).
+- **CV Website** — a bilingual portfolio and CV: [repository](https://github.com/ILIV007/Cv-website), [public site](https://iliv007-cv.vercel.app/).
+- **Donate** — a peer-to-peer crypto donation page: [repository](https://github.com/ILIV007/Donate), [public page](https://donate-iv.pages.dev/).
+- **ILIV007 Profile** — a developer profile for software projects: [repository](https://github.com/ILIV007/ILIV007).
+- **ILIVIR3 Hub** — a portal for the ILIVIR3 Telegram bot ecosystem: [repository](https://github.com/ILIV007/ILIVIR3-hub), [public site](https://ilivir3.pages.dev/).
+- **IVAI App** — an Android harness for bounded AI-agent workflows: [repository](https://github.com/ILIV007/IVAI-App).
+- **IVAI Bot** — an English-first Telegram AI assistant with optional Persian: [repository](https://github.com/ILIV007/IVAI-bot), [bot page](https://t.me/IVAI_Llm_bot).
+- **Lyra** — a multilingual Telegram bot for turning ideas into AI prompts: [repository](https://github.com/ILIV007/Lyra), [bot page](https://t.me/Lyra_IVbot).
+- **MeridianFeed** — a V2Ray collection, verification, and publishing pipeline: [repository](https://github.com/ILIV007/MeridianFeed).
+- **pixellores** — a Persian-language Telegram gaming editorial system: [repository](https://github.com/ILIV007/pixellores).
+- **Prime Agent** — a curated agent-skill collection and machine-readable manifest: [repository](https://github.com/ILIV007/Prime-agent), [public site](https://iliv007.github.io/Prime-agent/). Its portfolio artwork is conceptual, not a product screenshot.
+- **Proxiv3** — a Telegram MTProto proxy-distribution bot and verification pipeline: [repository](https://github.com/ILIV007/Proxiv3), [bot page](https://t.me/Prox_IVbot).
+- **Smart Alarm IoT** — embedded alarm hardware with a Flask monitoring and control service: [repository](https://github.com/ILIV007/Smart-Alarm-IoT).
+- **Store Management SQL** — a SQL Server database for store, inventory, and sales workflows: [repository](https://github.com/ILIV007/Store-Management-SQL).
+- **TradeAgent IV** — a serverless crypto-market information project with Telegram updates: [repository](https://github.com/ILIV007/TradeAgentIV), [public channel](https://t.me/TradeAgentIV).
+- **Void Ads** — a browser extension for ad/tracker blocking, consent-wall removal, and session separation: [repository](https://github.com/ILIV007/Void-ads), [public site](https://iliv007.github.io/Void-ads/).
+- **win-opt** — a PowerShell wizard for Windows health checks, cleanup, and diagnostics: [repository](https://github.com/ILIV007/win-opt), [public site](https://iliv007.github.io/win-opt/).
+- **Zoom SALK** — a computer-vision study evaluating ZoomNeXt for camouflaged object detection: [repository](https://github.com/ILIV007/Zoom-SALK).
+- **Eggino** — name only; details, imagery, and external links remain omitted pending a verifiable public source.
+
+The [portfolio sources register](docs/sources/2026-12-06-ilivir3-portfolio-sources.md) records repository eligibility, README evidence, checked destinations, and media provenance. The [typeface source note](docs/sources/2026-12-06-typeface-sources.md) records the official font upstreams and bundled licenses.
 
 ## Key features
 
-- Four curated portfolio entries with bilingual project cards and detail pages.
+- Eighteen public-repository project entries, plus name-only Eggino pending verification, with bilingual cards and detail pages.
+- Bilingual category filters, project-specific external links, and source-status handling for sparse records.
 - English-first English/Persian copy, persistent language selection, and RTL support.
 - Responsive editorial layout, keyboard-accessible navigation, and reduced-motion support.
 - Deferred Three.js hero artwork with a static poster fallback for mobile, reduced motion, and unsupported WebGL.
@@ -111,7 +129,7 @@ Some legacy components and data files remain in the source tree, but they are no
 
 - English is shown on a first visit; an explicitly selected language is saved in `localStorage`.
 - The language control switches between English and Persian and updates the document's `lang` and `dir` attributes.
-- Persian content uses right-to-left layout and the Vazirmatn font.
+- Persian content uses right-to-left layout and the self-hosted Vazirmatn variable font; Latin text uses the self-hosted Bricolage Grotesque family. Both upstream SIL Open Font License 1.1 notices are bundled in `public/fonts/`.
 - The interface includes keyboard navigation and reduced-motion behavior; the 3D scene is not loaded for mobile or reduced-motion contexts.
 
 ## Performance notes

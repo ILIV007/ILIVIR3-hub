@@ -12,7 +12,9 @@ type IdleWindow = Window & {
   cancelIdleCallback?: (handle: number) => void;
 };
 
-const HeroScene = lazy(() => import("@components/three/HeroScene").then((module) => ({ default: module.HeroScene })));
+const HeroScene = lazy(() =>
+  import("@components/three/HeroScene").then((module) => ({ default: module.HeroScene })),
+);
 const HERO_SCENE_VIEW_OPTIONS: IntersectionObserverInit = { rootMargin: "80px" };
 
 export function Hero() {
@@ -56,15 +58,25 @@ export function Hero() {
       <div className="home-hero__inner">
         <div className="home-hero__copy">
           <h1 id="home-title" className="display-heading home-hero__title">
-            {lang === "fa" ? "نرم‌افزار مستقل، به شکل تجربه‌های ملموس." : "Independent software, made tangible."}
+            {lang === "fa"
+              ? "نرم‌افزار مستقل، به شکل تجربه‌های ملموس."
+              : "Independent software, made tangible."}
           </h1>
           <p className="home-hero__description">
-            {lang === "fa"
-              ? <>گزیده‌ای از پروژه‌های ایلیا (<bdi dir="ltr">ILIV007</bdi>)، با پیوند به منابع عمومی هرجا که در دسترس باشد.</>
-              : "A curated portfolio by Iliya (ILIV007), featuring selected projects with links to public sources where available."}
+            {lang === "fa" ? (
+              <>
+                گزیده‌ای از پروژه‌های <bdi dir="ltr">ILIV007</bdi>، با پیوند به منابع عمومی هرجا که در دسترس
+                باشد.
+              </>
+            ) : (
+              "A curated portfolio by ILIV007, featuring selected projects with links to public sources where available."
+            )}
           </p>
           <div className="home-hero__actions">
-            <a className="atelier-button atelier-button--primary" href={`mailto:${contactEmail}?subject=Project%20inquiry`}>
+            <a
+              className="atelier-button atelier-button--primary"
+              href={`mailto:${contactEmail}?subject=Project%20inquiry`}
+            >
               {lang === "fa" ? "شروع گفت‌وگو" : "Start a conversation"}
               <ArrowUpRight aria-hidden="true" />
             </a>
@@ -76,7 +88,9 @@ export function Hero() {
           <p className="home-hero__note">
             {lang === "fa" ? "برای همکاری و پرسش‌ها" : "For collaborations and enquiries"}
             <span aria-hidden="true"> · </span>
-            <a href={`mailto:${contactEmail}`} dir="ltr">{contactEmailDisplay}</a>
+            <a href={`mailto:${contactEmail}`} dir="ltr">
+              {contactEmailDisplay}
+            </a>
           </p>
         </div>
 

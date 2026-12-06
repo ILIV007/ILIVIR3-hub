@@ -2,9 +2,9 @@
 
 > **For agentic workers:** Execute this approved plan in the isolated worktree on `feat/ilivir3-editorial-atelier`. Billy approved the UI implementation and Aino finalized the visual direction; do not re-open routine design decisions.
 
-**Goal:** Turn the existing ILIVIR3 site into one clear bilingual portfolio experience across Home, Projects, Project Details, Services, About, and Contact, with a visible collaboration path and production left unchanged.
+**Goal:** Turn the existing ILIVIR3 site into one clear bilingual portfolio experience across Home, a complete verified public-project catalogue, Project Details, Services, About, and Contact, with a visible collaboration path and production left unchanged.
 
-**Architecture:** Preserve React 19, TypeScript, Vite, React Router, Tailwind v4, Motion, and React Three Fiber. Use a small evidence-backed project dataset as the only source for the home, archive, and detail routes. Keep all content, navigation, links, and actions in HTML; use authentic public project media where verified, a clearly labeled conceptual illustration for Prime Agent, and a text-only pending state for Eggino. Keep the custom procedural Three.js hero artwork deferred until after primary content and gated off on mobile/reduced motion.
+**Architecture:** Preserve React 19, TypeScript, Vite, React Router, Tailwind v4, Motion, and React Three Fiber. Use one complete evidence-backed public/non-fork project dataset as the source for the full Projects index and data-driven detail routes, with a separate small Home-highlight selection. Keep all content, navigation, links, and actions in HTML; use verified authentic media only where appropriate, label the source-grounded IVAI/Void promotional compositions accurately (not as product screenshots), and keep Eggino text-only and pending. Keep the custom procedural Three.js hero artwork deferred until after primary content and gated off on mobile/reduced motion.
 
 **Tech Stack:** React 19, TypeScript, Vite, React Router, Tailwind CSS v4, Motion, React Three Fiber/Three.js.
 
@@ -18,7 +18,7 @@
 - Keep navigation, headings, project information, and CTAs as semantic HTML; set page language and direction for English/Persian.
 - Use only verified facts and public links; exclude private AI Admin, Sity, stale claims, and Coming Soon Lab. Eggino may appear by name only with a clear pending-verification state and no unverified claims or external actions.
 - Optional project attribution is supported by `ownership?: "solo" | "shared"` and `contributors?: { name: string; role?: string }[]`; leave both unset for current entries until confirmed, never use placeholder or inferred people/roles, and do not add team-management UI.
-- Project cards use authentic public media where available or a clearly labeled conceptual illustration; never use fake product screenshots. Eggino has no image until a public source is verified.
+- Project cards use only source-grounded media. Use `ivai-bot-promo.jpg` based on the public IVAI Telegram profile art and `void-ads-promo.jpg` based on Void Ads' official `src/icons/icon512.png`; describe both as promotional compositions, not product screenshots. Keep the original tested `prime-agent.webp`; do not use the generated crystal or Aino's earlier generic IVAI/Void artwork. Eggino has no image until a public source is verified.
 - The hero’s custom ILIVIR3-related 3D artwork uses original procedural geometry, not a stock model; defer its code chunk until after the first content has rendered and idle time is available.
 - Keep a lightweight artwork poster visible on mobile, reduced motion, unsupported WebGL, and render/context failure.
 - Preserve existing working architecture and the carried targeted lockfile update; do not perform broad dependency updates or `npm audit fix`.
@@ -31,7 +31,7 @@
 - A first-time visitor with an English or Persian browser locale must see the English default; a previously saved language choice remains usable and updates document `lang`/`dir` correctly.
 - Reduced-motion and mobile conditions must prevent loading the 3D chunk while leaving the poster and all content visible.
 - Failed WebGL initialization or context loss must not cover or remove the static artwork poster.
-- Project details must resolve only the curated public project slugs; private/stale records must not be reachable through the public listing or detail route.
+- Project details must resolve only public, non-fork slugs verified from the approved allowlist; private, fork, unavailable, stale, or Sity records must not be reachable through the public listing or detail route.
 - Every external link must match a verified public source/demo, open safely where applicable, and have an accessible name; conceptual artwork must be labeled and have descriptive alt text.
 
 ---
@@ -40,17 +40,15 @@
 
 **Files:**
 - Modify: `src/data/projects.ts`
-- Create: `public/images/portfolio/ivai-bot.jpg` from the public Telegram bot-page image
-- Create: `public/images/portfolio/void-ads-popup.png` from the public Void Ads repository
-- Keep: `public/images/portfolio/prime-agent.webp` as labeled conceptual art
+- Integrate the verified `public/images/portfolio/ivai-bot-promo.jpg` and `void-ads-promo.jpg`; keep `prime-agent.webp` as tested and do not integrate the generated crystal or earlier generic IVAI/Void artwork.
+- Use the confirmed `public/images/portfolio/ilivir3-logo-web.webp` only on brand surfaces; retain the existing `ILIVIR3` text wordmark and keep the logo separate from project artwork.
 
 **Interfaces:**
-- Produces: a typed `projects` list containing Eggino, IVAI Bot, Void Ads, and Prime Agent, all with bilingual copy. Three entries have verified public sources; Eggino is text-only and explicitly pending verification with no external actions.
+- Produces: a typed full catalogue from Billy’s 18 approved repository candidates after public/non-fork verification, plus Eggino in its existing name-only pending state. Summaries, categories, tags, images, and live-site links are optional and included only when supported by a public README or current public destination. Home highlights remain a separate, selective subset.
 - Maintains the existing project lookup helpers used by listing, home, and detail routes.
-
-- [ ] **Step 1: Use current public primary sources** for IVAI Bot, Void Ads, and Prime Agent as recorded in `docs/sources/2026-12-06-ilivir3-portfolio-sources.md`. Do not repeat undocumented performance, user, customer, or runtime claims. Keep Eggino's name and verification gap explicit; add no invented details or link.
-- [ ] **Step 2: Use authentic public media** for IVAI Bot and Void Ads; retain Prime Agent's clearly labeled conceptual illustration. Do not make or use a product screenshot for Eggino.
-- [ ] **Step 3: Replace the superseded dataset with the four requested entries**; verify slugs, outbound links, bilingual descriptions, media notes, and the pending state against the source record.
+- [x] **Step 1: Verify the approved public repository candidates** and their READMEs/current public destinations as documented in `docs/sources/2026-12-06-ilivir3-portfolio-sources.md`. All 18 candidates were confirmed public, non-fork, unarchived, and on `main`; README evidence and checked destination results are recorded there. No private content was accessed. Eggino remains name-only and pending verification.
+- [x] **Step 2: Use source-grounded project visuals.** Integrate `ivai-bot-promo.jpg` from the public Telegram profile art and `void-ads-promo.jpg` from the official Void Ads `src/icons/icon512.png`; label each as a promotional composition, not a product screenshot, and remove the old Void popup-specific alt/media note. Keep the original tested Prime Agent image; do not use the new crystal or generic IVAI/Void artwork. Verify dimensions, provenance, and delivery size; keep the brand logo separate from project art.
+- [x] **Step 3: Expand the data-driven catalogue** to every approved candidate verified as public and non-fork, with one stable slug per repository. Keep only evidence-backed descriptions, categories, tags, site/demo links, and media. Keep a small explicit Home-highlight selection separate from the full Projects index; preserve the pending Eggino state.
 
 ### Task 2: Shared editorial system, navigation, and home
 
@@ -67,11 +65,11 @@
 - Consumes: `projects`, existing `useLang`, and existing `usePrefersReducedMotion` hook.
 - Produces: shared bilingual navigation/footer and a home page with a first-screen collaboration CTA, selected work, and a static poster that can sit under a deferred custom 3D scene.
 
-- [ ] **Step 1: Update the primary navigation** to Home, Projects, Services, About, Contact; keep active state, accessible mobile menu, Escape-to-close, route-change close, and visible keyboard focus.
-- [ ] **Step 2: Rework the home hero** with factual studio copy, larger type, clear mailto collaboration CTA, a Projects action, and the static custom artwork poster.
-- [ ] **Step 3: Replace the existing generic hero scene with procedural Three.js artwork** in `src/components/three/HeroScene.tsx`, built from original geometry and the approved palette; dynamically load it only on desktop, when visible, after idle, and when reduced motion is off. Keep the poster behind it and report WebGL context loss so the canvas unmounts.
-- [ ] **Step 4: Rebuild selected work cards** as an editorial composition with accurate media captions, links to internal details, and only verified repository, site, or Telegram-bot actions; Eggino has no external action.
-- [ ] **Step 5: Refine shared color/type/spacing/focus/reduced-motion tokens** while preserving navy/teal/purple and removing gratuitous glow or animation.
+- [x] **Step 1: Update the primary navigation** to Home, Projects, Services, About, Contact; keep active state, accessible mobile menu, Escape-to-close, route-change close, and visible keyboard focus.
+- [x] **Step 2: Rework the home hero** with factual studio copy, larger type, clear mailto collaboration CTA, a Projects action, and the static custom artwork poster.
+- [x] **Step 3: Replace the existing generic hero scene with procedural Three.js artwork** in `src/components/three/HeroScene.tsx`, built from original geometry and the approved palette; dynamically load it only on desktop, when visible, after idle, and when reduced motion is off. Keep the poster behind it and report WebGL context loss so the canvas unmounts.
+- [x] **Step 4: Rebuild selected work cards** as an editorial composition with accurate media captions, links to internal details, and only verified repository, site, or Telegram-bot actions; Eggino has no external action.
+- [x] **Step 5: Refine shared color/type/spacing/focus/reduced-motion tokens** while preserving navy/teal/purple and removing gratuitous glow or animation.
 
 ### Task 3: Six-route content and page metadata
 
@@ -90,31 +88,63 @@
 - Consumes: the curated `projects` dataset, existing `contactEmail` and verified public social links, shared navigation/footer, and localization context.
 - Produces: consistent route-level content and metadata for `/`, `/projects`, `/project/:slug`, `/services`, `/about`, and `/contact`; the old `/lab` route is removed from navigation and route definitions.
 
-- [ ] **Step 1: Compose Home** from the hero, four requested project entries (with Eggino visibly pending), a concise collaboration invitation, and contact action; remove stale feed/timeline/donation/duplicate system sections from the public home composition without deleting unrelated source files.
-- [ ] **Step 2: Make English the primary/default UI language**, retain Persian as an optional translation, and ensure first-visit initialization defaults to English regardless of browser locale while preserving an explicitly saved language choice.
-- [ ] **Step 3: Make Projects and Project Details use only the curated dataset**, show accurate media notes and alt text, provide working breadcrumbs/related links, retain verified repository/site/bot actions, and make Eggino's pending status explicit without outbound actions.
-- [ ] **Step 4: Add Services as a clear “ways to collaborate” page**, describing only evidenced capability areas without inventing client history, guarantees, pricing, or availability.
-- [ ] **Step 5: Add About as a concise factual profile of ILIVIR3/ILIV007** with no unsupported audience or timeline claims.
-- [ ] **Step 6: Add Contact as a dedicated route** using the existing public email/social destinations and a plain HTML mailto action.
-- [ ] **Step 7: Add English-based route metadata and update the document’s site title/description**; check canonical/share paths and ensure no removed Lab or stale project claims remain public.
+- [x] **Step 1: Compose Home** from the hero, a small selective set of verified project highlights (with Eggino visibly pending only if deliberately retained), a concise collaboration invitation, and contact action; the full repository catalogue belongs on Projects. Remove stale feed/timeline/donation/duplicate system sections from the public home composition without deleting unrelated source files.
+- [x] **Step 2: Make English the primary/default UI language**, retain Persian as an optional translation, and ensure first-visit initialization defaults to English regardless of browser locale while preserving an explicitly saved language choice.
+- [x] **Step 3: Make Projects and Project Details use only the curated dataset**, show accurate media notes and alt text, provide working breadcrumbs/related links, retain verified repository/site/bot actions, and make Eggino's pending status explicit without outbound actions.
+- [x] **Step 4: Add Services as a clear “ways to collaborate” page**, describing only evidenced capability areas without inventing client history, guarantees, pricing, or availability.
+- [x] **Step 5: Add About as a concise factual profile of ILIVIR3/ILIV007** with no unsupported audience or timeline claims.
+- [x] **Step 6: Add Contact as a dedicated route** using the existing public email/social destinations and a plain HTML mailto action.
+- [x] **Step 7: Add English-based route metadata and update the document’s site title/description**; check canonical/share paths and ensure no removed Lab or stale project claims remain public.
 
 ### Task 4: Local preview, QA, and handoff
 
 **Files:**
 - Keep: inherited `package-lock.json` targeted security update; do not add dependencies unless a concrete blocking need is reviewed first.
-- Create: `docs/handovers/2026-12-06-ilivir3-editorial-atelier.md`
-- Create: homepage and project-page review screenshots under `.impeccable/review/`
+- Update: `docs/handovers/2026-12-06-ilivir3-editorial-atelier.md` after the expanded source, asset, and QA gates pass; label earlier checks as Phase 1 baseline evidence.
+- Create: English desktop and Persian 390px mobile review captures for all six routes, plus a Persian 320px responsive-check capture, under `.impeccable/review/`
 
-- [ ] **Step 1: Review the inherited lockfile change and Node engine compatibility**; do not broaden dependency updates or run automatic audit fixes.
-- [ ] **Step 2: Run** `npm run lint`, `npm run typecheck`, `npm run build`, and `npm audit`; record exact exit status and any remaining advisories.
-- [ ] **Step 3: Run a local browser preview and check all six routes** in desktop/mobile sizes and EN/FA RTL; verify route links, email CTA, project filters/details, accessible names, alt text, contrast, keyboard/focus, no overflow, console/network failures, reduced motion, menu behavior, and WebGL failure fallback.
-- [ ] **Step 4: Capture and inspect home and Projects-page screenshots** in English and Persian RTL for review, plus any additional breakpoint captures required by QA; run the Impeccable detector once on changed UI files.
+- [x] **Step 1: Review the inherited lockfile change and Node engine compatibility**; do not broaden dependency updates or run automatic audit fixes.
+- [x] **Step 2: Run** `npm run lint`, `npm run typecheck`, `npm run build`, and `npm audit`; record exact exit status and any remaining advisories.
+- [x] **Step 3: Build and run a fresh local browser preview** from the updated production output on a free port with the correct temporary host allowlist; leave older preview services untouched. Verify local and forwarded HTTPS routes serve the latest output, then check all six routes and every verified `/project/:slug` in EN/FA RTL; verify route links, contact paths, filters/details, accessibility, no overflow, console/network failures, reduced motion, menu behavior, and WebGL failure fallback.
+- [x] **Step 4: Capture and inspect review screenshots** for Home, Projects, one verified project detail, Services, About, and Contact in English desktop and Persian mobile at 390px, plus a separate Persian 320px layout check. Record exact URLs and route/viewport coverage; run the Impeccable detector once on changed UI files.
 - [ ] **Step 5: Review the complete diff and public route/link inventory**; commit only on the isolated feature branch and prepare a draft PR only if safe existing GitHub authentication is available. Do not merge or deploy.
-- [ ] **Step 6: Write the handover** with exact changed files, rationale, branch/commit state, tests, preview URL, screenshot paths, PR status, production status, and open review items; sign `Agent: Billy`.
+- [ ] **Step 6: Update the handover** with exact changed files, rationale, branch/commit state, fresh tests, preview URL, screenshot paths, PR status, production status, and open review items; distinguish historical Phase 1 baseline evidence from follow-up acceptance evidence and sign `Agent: Billy`.
 
 
 ## Scope Update — 2026-12-06 (Billy)
 
-This addendum supersedes the earlier three-item inventory in Task 1 and any copy that names TradeAgent IV or Arkeen Serpent as current showcase examples. The current showcase candidates are **Eggino**, **IVAI Bot**, **Void Ads**, and **Prime Agent**. Verified exact destinations and evidence are recorded in `docs/sources/2026-12-06-ilivir3-portfolio-sources.md`: IVAI Bot repository `https://github.com/ILIV007/IVAI-bot` and bot `https://t.me/IVAI_Llm_bot`; Void Ads repository `https://github.com/ILIV007/Void-ads` and site `https://iliv007.github.io/Void-ads/`; Prime Agent repository `https://github.com/ILIV007/Prime-agent` and site `https://iliv007.github.io/Prime-agent/`. **Eggino remains unverified**: no public link or project facts may be invented, so the local preview must mark details pending and omit external actions until a source is supplied. Add the supplied Instagram profile URL `https://www.instagram.com/6lue_kn1gh7/` as a plain social link only; do not say who manages it.
+This addendum supersedes the earlier three-item inventory in Task 1 and any copy that names TradeAgent IV or Arkeen Serpent as current Home showcase examples. The current selective Home showcase candidates are **Eggino**, **IVAI Bot**, **Void Ads**, and **Prime Agent**; they are not the full Projects catalogue. Verified exact destinations and evidence are recorded in `docs/sources/2026-12-06-ilivir3-portfolio-sources.md`: IVAI Bot repository `https://github.com/ILIV007/IVAI-bot` and bot `https://t.me/IVAI_Llm_bot`; Void Ads repository `https://github.com/ILIV007/Void-ads` and site `https://iliv007.github.io/Void-ads/`; Prime Agent repository `https://github.com/ILIV007/Prime-agent` and site `https://iliv007.github.io/Prime-agent/`. **Eggino remains unverified**: no public link or project facts may be invented, so the local preview must mark details pending and omit external actions until a source is supplied. Add the supplied Instagram profile URL `https://www.instagram.com/6lue_kn1gh7/` as a plain social link only; do not say who manages it.
 
 Billy also approved a verified temporary sandbox preview for review. Bind the Vite server to `0.0.0.0` on a free port, verify both `localhost` and the provided sandbox forwarding URL, keep the service running, and capture home and project-page screenshots in English plus Persian RTL where feasible. Do not deploy to, modify, or configure Cloudflare or production.
+
+
+## Follow-up Refinement Scope — 2026-12-06
+
+This approved follow-up keeps the existing Editorial Atelier identity, React/Vite architecture, English default, public facts, project/contact destinations, and current production state. It does not change dependencies, deployment, or merge status.
+
+**Approved type system:** Bricolage Grotesque for English; Vazirmatn for Persian/Arabic glyphs, with Bricolage as the Latin-script fallback inside Persian pages. Self-host only the required WOFF2 subsets, use `font-display: swap`, and document official upstream sources plus SIL Open Font License 1.1. Use a small set of purpose-named text roles; do not carry English tracking/line-height into Persian display text.
+
+**Implementation work:**
+
+1. Remove “Iliya/ایلیا” from all public site copy and use only `ILIV007` for the portfolio attribution; preserve the `ILIVIR3` wordmark, verified facts, and contact paths.
+2. Improve Persian RTL typography and directional layout using logical CSS properties, readable Persian leading, balanced headings, and explicit LTR treatment for email/Latin brand text.
+3. Rebuild the mobile composition at 320–600px, including navigation, hero artwork, actions, project filters/cards, contact rows, and footer. Verify 320, 360, 390, and 430px widths as well as tablet and desktop.
+4. Integrate only the source-grounded IVAI Bot Telegram-profile and Void Ads official-icon compositions; update alt/media notes to identify them as promotional art rather than screenshots. Keep the original tested Prime Agent image and do not use the new crystal or generic IVAI/Void artwork. Keep the logo on brand surfaces only; Eggino stays name-only and pending verification.
+5. Run the existing tests, lint, typecheck, build, formatting check on changed files, full route/viewport browser QA, and capture fresh English desktop plus Persian mobile review images.
+6. Update this plan and the handover with changed files, evidence, PR/branch state, preview URL, screenshot paths, and unresolved handoffs. Push follow-up commit(s) only to the existing draft PR branch; never merge or deploy.
+
+
+**Acceptance checks:** no public source/build copy contains “Iliya” or “ایلیا”; English remains the first-visit language and contact links remain unchanged; the document language/direction remains correct after switching; no horizontal overflow at 320px in either language; mobile controls remain comfortably tappable; the approved typefaces load locally with their declared licenses; no unverified Eggino details or images appear; the original tested Prime Agent image is retained and the new crystal is not integrated; IVAI/Void visuals are official-source-grounded or replaced by typographic fallbacks; no generic IVAI/Void artwork appears; and the ILIVIR3 logo appears only on brand surfaces, never on project art.
+
+
+## Scope Resolution — Complete Public Catalogue (2026-12-06)
+
+Billy approved an expanded catalogue from these 18 repository candidates: `arkeen-serpent`, `Cv-website`, `Donate`, `ILIV007` (profile repository), `ILIVIR3-hub`, `IVAI-App`, `IVAI-bot`, `Lyra`, `MeridianFeed`, `pixellores`, `Prime-agent`, `Proxiv3`, `Smart-Alarm-IoT`, `Store-Management-SQL`, `TradeAgentIV`, `Void-ads`, `win-opt`, and `Zoom-SALK`. Verify each candidate’s public status and fork flag before use. If a candidate is private, unavailable, or a fork, do not inspect or add it; report the public-check result. Do not add repositories outside this approved list by inference.
+
+For each public, non-fork candidate, inspect its public README and any current live URLs linked from that README. Record the exact repository URL, source availability, README evidence, purpose summary only where stated, and each live URL’s HTTP/content result in `docs/sources/2026-12-06-ilivir3-portfolio-sources.md`. A blank or non-descriptive README is not a blocker to a title and repository link, but it is a blocker to a purpose summary. Never infer a product, category, feature, audience, or claim from a repository name alone. Do not access private repositories or use authenticated/private data.
+
+**Data model and routes:** keep the existing single `projects` data source and dynamic `/project/:slug` detail route; do not create 18 bespoke page components. A verified repository entry must have a stable slug, public title, repository URL, and verified source status. Description/short description (both languages), category, tags, image, and live/demo URL are optional evidence-backed fields. Make every card/detail layout handle absent summaries/media cleanly. Keep a small explicit Home-featured selection separate from the full Projects index; keep category filters only where evidence-backed categories make them useful. Eggino remains name-only, pending verification, with no fabricated description, image, repository, or external action. Use `ILIV007` as the only personal identity in public copy.
+
+**Sity gate:** exclude all five Sity products for now. Pino confirms they are not live; add them only after Pino supplies exact successful Pages URLs and a purpose-to-URL mapping. Until then, do not add Sity names, assets, placeholder links, or claims to the catalogue. Sity source code, its separate Cloudflare account, and deployment configuration remain outside this repository/task. Do not deploy or change Cloudflare/production.
+
+**Implementation sequence and tests:** the plan is approved and the read-only audit/source-register updates are complete. Expand the optional dataset fields and existing data-driven cards/details next. Add offline tests for unique slugs/repositories, verified-entry requirements, pending Eggino restrictions, optional-field rendering/filters, and the curated Home subset; do not make CI depend on live GitHub/network calls. Browser QA must visit every verified `/project/:slug` route and the full `/projects` index in both languages, test list/filter/navigation behavior and contact paths, and recheck 320/360/390/430px plus tablet/desktop widths with no overflow. The approved typography/RTL/mobile/name fixes remain in scope and can proceed independently of Sity; no merge, production deployment, or dependency expansion is authorized.

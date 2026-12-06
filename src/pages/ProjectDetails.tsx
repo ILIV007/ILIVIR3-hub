@@ -12,9 +12,12 @@ export function ProjectDetails() {
   if (!project) return <Navigate to="/404" replace />;
 
   const title = lang === "fa" ? project.titleFa : project.title;
-  const description = lang === "fa" ? project.descriptionFa : project.description;
+  const description =
+    lang === "fa"
+      ? (project.descriptionFa ?? project.description)
+      : (project.description ?? project.descriptionFa);
   const category = lang === "fa" ? project.categoryFa : project.category;
-  const tags = lang === "fa" ? project.tagsFa : project.tags;
+  const tags = (lang === "fa" ? project.tagsFa : project.tags) ?? project.tags ?? [];
   const backArrow = dir === "rtl" ? <ArrowRight aria-hidden="true" /> : <ArrowLeft aria-hidden="true" />;
   const related = projects.filter((item) => item.slug !== project.slug);
 
@@ -32,7 +35,7 @@ export function ProjectDetails() {
         <div className="project-detail__copy">
           <p className="project-detail__category">{category}</p>
           <h1 className="display-heading">{title}</h1>
-          <p className="project-detail__description">{description}</p>
+          {description && <p className="project-detail__description">{description}</p>}
           {project.sourceStatus === "pending" && (
             <p className="project-verification-note" role="status">
               {lang === "fa"
@@ -41,15 +44,25 @@ export function ProjectDetails() {
             </p>
           )}
           {tags.length > 0 && (
-            <ul className="project-detail__tags" aria-label={lang === "fa" ? "موضوعات و فناوری‌ها" : "Topics and technologies"}>
-              {tags.map((tag) => <li key={tag}>{tag}</li>)}
+            <ul
+              className="project-detail__tags"
+              aria-label={lang === "fa" ? "موضوعات و فناوری‌ها" : "Topics and technologies"}
+            >
+              {tags.map((tag) => (
+                <li key={tag}>{tag}</li>
+              ))}
             </ul>
           )}
 
-          {(project.repository || project.site || project.telegramBot) && (
+          {(project.repository || project.site || project.telegramBot || project.telegramChannel) && (
             <div className="project-detail__actions">
               {project.repository && (
-                <a className="atelier-button atelier-button--primary" href={project.repository} target="_blank" rel="noopener noreferrer">
+                <a
+                  className="atelier-button atelier-button--primary"
+                  href={project.repository}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <Github aria-hidden="true" />
                   {lang === "fa" ? "مشاهدهٔ مخزن" : "View repository"}
                   <span className="sr-only"> — {title}</span>
@@ -57,7 +70,12 @@ export function ProjectDetails() {
                 </a>
               )}
               {project.site && (
-                <a className="atelier-button atelier-button--quiet" href={project.site} target="_blank" rel="noopener noreferrer">
+                <a
+                  className="atelier-button atelier-button--quiet"
+                  href={project.site}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <ExternalLink aria-hidden="true" />
                   {lang === "fa" ? "وب‌سایت پروژه" : "Project site"}
                   <span className="sr-only"> — {title}</span>
@@ -65,9 +83,27 @@ export function ProjectDetails() {
                 </a>
               )}
               {project.telegramBot && (
-                <a className="atelier-button atelier-button--quiet" href={project.telegramBot} target="_blank" rel="noopener noreferrer">
+                <a
+                  className="atelier-button atelier-button--quiet"
+                  href={project.telegramBot}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <TelegramIcon />
                   {lang === "fa" ? "بازکردن ربات تلگرام" : "Open Telegram bot"}
+                  <span className="sr-only"> — {title}</span>
+                  <ArrowUpRight aria-hidden="true" />
+                </a>
+              )}
+              {project.telegramChannel && (
+                <a
+                  className="atelier-button atelier-button--quiet"
+                  href={project.telegramChannel}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <TelegramIcon />
+                  {lang === "fa" ? "مشاهدهٔ کانال تلگرام" : "View Telegram channel"}
                   <span className="sr-only"> — {title}</span>
                   <ArrowUpRight aria-hidden="true" />
                 </a>
@@ -81,20 +117,30 @@ export function ProjectDetails() {
             <img
               className={project.imageFit === "contain" ? "is-contained" : undefined}
               src={project.image}
-              alt={lang === "fa" ? project.imageAltFa ?? "" : project.imageAlt ?? ""}
+              alt={lang === "fa" ? (project.imageAltFa ?? "") : (project.imageAlt ?? "")}
               loading="eager"
               fetchPriority="high"
               decoding="async"
             />
           ) : (
             <div className="project-detail__pending-media">
-              <p>{lang === "fa" ? "رسانه‌ای برای این مورد اضافه نشده است." : "No project media is included for this entry."}</p>
+              <p>
+                {lang === "fa"
+                  ? "رسانه‌ای برای این مورد اضافه نشده است."
+                  : "No project media is included for this entry."}
+              </p>
             </div>
           )}
           {project.mediaNote ? (
-            <figcaption>{lang === "fa" ? project.mediaNoteFa ?? project.mediaNote : project.mediaNote}</figcaption>
+            <figcaption>
+              {lang === "fa" ? (project.mediaNoteFa ?? project.mediaNote) : project.mediaNote}
+            </figcaption>
           ) : project.sourceStatus === "pending" ? (
-            <figcaption>{lang === "fa" ? "تا زمان تأیید منبع، تصویر یا جزئیات افزوده نمی‌شود." : "No image or detail is added until a source is verified."}</figcaption>
+            <figcaption>
+              {lang === "fa"
+                ? "تا زمان تأیید منبع، تصویر یا جزئیات افزوده نمی‌شود."
+                : "No image or detail is added until a source is verified."}
+            </figcaption>
           ) : null}
         </figure>
       </div>

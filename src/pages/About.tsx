@@ -19,8 +19,8 @@ export function About() {
       <section className="about-copy">
         <p>
           {lang === "fa"
-            ? "این مجموعه شامل یک دستیار هوش مصنوعی تلگرام، یک افزونهٔ مرورگر و مجموعه‌ای از مهارت‌های ایجنت است. Eggino نیز فقط با برچسب «جزئیات در انتظار بررسی» آمده؛ منبع عمومی آن هنوز تأیید نشده است."
-            : "The showcase includes a Telegram AI assistant, a browser extension, and a collection of agent skills. Eggino appears only with a “details pending verification” label because no public source has been verified yet."}
+            ? "فهرست شامل ۱۸ پروژه با پیوند به مخزن‌های عمومی بررسی‌شده است. Eggino فقط با نام نمایش داده می‌شود و تا زمان راستی‌آزمایی منبع، جزئیات یا پیوندی ندارد."
+            : "The catalogue links 18 projects to public repositories checked for this portfolio. Eggino appears by name only, without details or links, while its source remains unverified."}
         </p>
         <p>
           {lang === "fa"
@@ -34,7 +34,12 @@ export function About() {
           {lang === "fa" ? "مرور پروژه‌ها" : "Browse projects"}
           <ArrowUpRight aria-hidden="true" />
         </Link>
-        <a className="atelier-button atelier-button--quiet" href="https://github.com/ILIV007" target="_blank" rel="noopener noreferrer">
+        <a
+          className="atelier-button atelier-button--quiet"
+          href="https://github.com/ILIV007"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           {lang === "fa" ? "پروفایل گیت‌هاب" : "GitHub profile"}
           <ArrowUpRight aria-hidden="true" />
         </a>

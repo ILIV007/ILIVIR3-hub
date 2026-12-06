@@ -91,8 +91,8 @@ export function AISystems() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
           {spotlight.map((bot, i) => {
-            const Icon = bot.category === "AI tools" ? Zap : Bot;
-            const accent = bot.category === "AI tools" ? "purple" : "cyan";
+            const Icon = bot.category === "AI & assistants" ? Zap : Bot;
+            const accent = bot.category === "AI & assistants" ? "purple" : "cyan";
             return (
               <motion.div
                 key={bot.slug}

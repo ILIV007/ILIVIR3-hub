@@ -1,34 +1,218 @@
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { MemoryRouter } from "react-router-dom";
 import { createServer } from "vite";
 
 let projects;
+let getFeatured;
+let getProjectsByCategory;
+let projectCategoryLabels;
+let ProjectCard;
+let LangContext;
+let getProjectRouteMetadata;
 let vite;
+
+const approvedRepositories = new Set([
+  "arkeen-serpent",
+  "Cv-website",
+  "Donate",
+  "ILIV007",
+  "ILIVIR3-hub",
+  "IVAI-App",
+  "IVAI-bot",
+  "Lyra",
+  "MeridianFeed",
+  "pixellores",
+  "Prime-agent",
+  "Proxiv3",
+  "Smart-Alarm-IoT",
+  "Store-Management-SQL",
+  "TradeAgentIV",
+  "Void-ads",
+  "win-opt",
+  "Zoom-SALK",
+]);
 
 before(async () => {
   vite = await createServer({
     appType: "custom",
-    configFile: false,
     logLevel: "silent",
+    ssr: { resolve: { externalConditions: ["node", "module-sync"] } },
     server: { middlewareMode: true },
   });
   const projectModule = await vite.ssrLoadModule("/src/data/projects.ts");
+  const cardModule = await vite.ssrLoadModule("/src/components/projects/ProjectCard.tsx");
+  const langModule = await vite.ssrLoadModule("/src/context/useLang.ts");
+  const projectSeoModule = await vite.ssrLoadModule("/src/utils/projectSeo.ts");
   projects = projectModule.projects;
+  getFeatured = projectModule.getFeatured;
+  getProjectsByCategory = projectModule.getProjectsByCategory;
+  projectCategoryLabels = projectModule.projectCategoryLabels;
+  ProjectCard = cardModule.ProjectCard;
+  LangContext = langModule.LangContext;
+  getProjectRouteMetadata = projectSeoModule.getProjectRouteMetadata;
 });
 
 after(async () => {
   await vite?.close();
 });
 
-test("verified projects lead and Eggino remains pending", () => {
-  assert.deepEqual(projects.map((project) => project.slug), ["ivai-bot", "void-ads", "prime-agent", "eggino"]);
-  assert.deepEqual(projects.map((project) => project.sourceStatus), ["verified", "verified", "verified", "pending"]);
+function renderCard(project, lang = "en") {
+  const language = {
+    lang,
+    dir: lang === "fa" ? "rtl" : "ltr",
+    setLang: () => {},
+    toggleLang: () => {},
+    t: (en) => en,
+  };
+  const markup = React.createElement(
+    LangContext.Provider,
+    { value: language },
+    React.createElement(
+      MemoryRouter,
+      { initialEntries: ["/"] },
+      React.createElement(ProjectCard, { project }),
+    ),
+  );
+  return renderToStaticMarkup(markup);
+}
+
+test("catalogue contains exactly the 18 approved verified repositories plus pending Eggino", () => {
+  const verified = projects.filter((project) => project.sourceStatus === "verified");
+  const pending = projects.filter((project) => project.sourceStatus === "pending");
+  assert.equal(verified.length, 18);
+  assert.equal(pending.length, 1);
+  assert.deepEqual(
+    new Set(verified.map((project) => new URL(project.repository).pathname.split("/").at(-1))),
+    approvedRepositories,
+  );
+  assert.deepEqual(
+    pending.map((project) => project.slug),
+    ["eggino"],
+  );
+});
+
+test("slugs, ids, and repository URLs are unique and every verified entry has a public repository URL", () => {
+  for (const field of ["id", "slug", "repository"]) {
+    const values = projects.map((project) => project[field]).filter(Boolean);
+    assert.equal(new Set(values).size, values.length, `${field} values must be unique`);
+  }
+  for (const project of projects.filter((item) => item.sourceStatus === "verified")) {
+    assert.match(project.repository, /^https:\/\/github\.com\/ILIV007\/[A-Za-z0-9._-]+$/);
+    assert.ok(project.description && project.shortDesc, `${project.slug} needs evidence-backed descriptions`);
+  }
+});
+
+test("Eggino remains name-only, pending, and without unverified links or media", () => {
+  const eggino = projects.find((project) => project.slug === "eggino");
+  assert.ok(eggino);
+  assert.equal(eggino.title, "Eggino");
+  assert.equal(eggino.sourceStatus, "pending");
+  assert.equal(eggino.category, "Pending verification");
+  for (const field of [
+    "description",
+    "descriptionFa",
+    "shortDesc",
+    "shortDescFa",
+    "repository",
+    "site",
+    "telegramBot",
+    "telegramChannel",
+    "image",
+    "imageAlt",
+    "mediaNote",
+  ]) {
+    assert.equal(eggino[field], undefined, `Eggino must not have ${field}`);
+  }
+  assert.equal(eggino.tags, undefined);
+  assert.equal(eggino.tagsFa, undefined);
+});
+
+test("Eggino route SEO metadata uses a pending description in English and Persian", () => {
+  const eggino = projects.find((project) => project.slug === "eggino");
+  assert.ok(eggino);
+  assert.deepEqual(getProjectRouteMetadata(eggino, "en"), {
+    title: "Eggino",
+    description: "Eggino is listed by name only while a public source awaits verification.",
+  });
+  assert.deepEqual(getProjectRouteMetadata(eggino, "fa"), {
+    title: "Eggino",
+    description: "این مورد فقط با نام نمایش داده می‌شود و منبع عمومی آن هنوز در انتظار راستی‌آزمایی است.",
+  });
+});
+
+test("Home highlights are explicit and limited to three verified projects", () => {
+  assert.deepEqual(
+    getFeatured().map((project) => project.slug),
+    ["ivai-bot", "void-ads", "prime-agent"],
+  );
+  assert.ok(getFeatured().every((project) => project.sourceStatus === "verified"));
+});
+
+test("category labels are bilingual and category filtering includes pending only when selected", () => {
+  for (const [category, labels] of Object.entries(projectCategoryLabels)) {
+    assert.ok(labels.en && labels.fa, `${category} needs English and Persian labels`);
+    assert.ok(getProjectsByCategory(category).every((project) => project.category === category));
+  }
+  assert.equal(getProjectsByCategory("All").length, 19);
+  assert.equal(
+    getProjectsByCategory("Pending verification")
+      .map((project) => project.slug)
+      .join(","),
+    "eggino",
+  );
+  assert.equal(getProjectsByCategory("AI & assistants").length, 3);
+});
+
+test("web portfolios, donation page, profile, and hub use the websites and portals category", () => {
+  const expectedSlugs = ["cv-website", "donate", "iliv007-profile", "ilivir3-hub"];
+  assert.deepEqual(
+    getProjectsByCategory("Websites & portals").map((project) => project.slug),
+    expectedSlugs,
+  );
+  assert.deepEqual(
+    expectedSlugs.map((slug) => projects.find((project) => project.slug === slug).category),
+    expectedSlugs.map(() => "Websites & portals"),
+  );
 });
 
 test("verified project tags have a Persian label for every English tag", () => {
   for (const project of projects.filter((item) => item.sourceStatus === "verified")) {
-    assert.equal(project.tagsFa.length, project.tags.length, `${project.slug} tag translations`);
+    assert.equal(project.tagsFa?.length ?? 0, project.tags?.length ?? 0, `${project.slug} tag translations`);
   }
+});
+
+test("optional card fields render safely for both pending and sparse verified records", () => {
+  const eggino = projects.find((project) => project.slug === "eggino");
+  const pendingMarkup = renderCard(eggino);
+  const pendingMarkupFa = renderCard(eggino, "fa");
+  assert.match(pendingMarkup, /Eggino/);
+  assert.match(pendingMarkup, /Details pending verification/);
+  assert.match(pendingMarkupFa, /جزئیات در انتظار بررسی/);
+  assert.doesNotMatch(pendingMarkup, /undefined/);
+  assert.doesNotMatch(pendingMarkup, /https:\/\//);
+
+  const sparseProject = {
+    id: "sparse-project",
+    slug: "sparse-project",
+    title: "Sparse Project",
+    titleFa: "Sparse Project",
+    category: "Apps & games",
+    categoryFa: "اپ‌ها و بازی‌ها",
+    sourceStatus: "verified",
+    repository: "https://github.com/ILIV007/sparse-project",
+  };
+  const sparseMarkup = renderCard(sparseProject);
+  const sparseMarkupFa = renderCard(sparseProject, "fa");
+  assert.match(sparseMarkup, /Sparse Project/);
+  assert.match(sparseMarkup, /Repository/);
+  assert.match(sparseMarkup, /No project artwork is included\./);
+  assert.match(sparseMarkupFa, /تصویری برای این پروژه ارائه نشده است\./);
+  assert.doesNotMatch(sparseMarkup, /Details pending verification/);
+  assert.doesNotMatch(sparseMarkupFa, /جزئیات در انتظار بررسی/);
+  assert.doesNotMatch(sparseMarkup, /<img|<ul|undefined/);
 });
 
 test("current projects omit optional ownership and contributor details until confirmed", () => {

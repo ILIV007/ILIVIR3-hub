@@ -1,16 +1,16 @@
-# ILIVIR3 Editorial Atelier — Phase 1 Handover
+# ILIVIR3 Editorial Atelier — Phase 1 Baseline and Follow-up Handover
 
 ## Status at a glance
 
-The bilingual portfolio implementation is ready for review on the pushed feature branch. It covers Home, Projects, Project Details, Services, About, and Contact; showcases Eggino, IVAI Bot, Void Ads, and Prime Agent; and keeps production unchanged. The current built preview is [available here](https://4176-ide77yjn11wuyr9jm4mif-35fa7248.us2.manus.computer).
+The approved follow-up implementation is complete on `feat/ilivir3-editorial-atelier`. Final local build, tests, browser acceptance, and review captures are documented below. The branch-only Git delivery is still in progress and will be recorded after the commit is pushed to draft PR #1. Production, Cloudflare, and Sity remain unchanged; no merge or deployment has occurred.
 
-The final read-only code review found no remaining correctness, security, or data-loss findings. Its only required item was this handover document. The branch is pushed and open as draft [PR #1](https://github.com/ILIV007/ILIVIR3-hub/pull/1) against `main`; the PR includes this handover-only follow-up on top of the previously verified feature head `0f6064d3503a9bcab0e17dd9e024fd684d9070fd`. No merge or deployment has occurred.
+The initial full Ponytail review found that Persian Eggino route metadata fell through to an English generic description; the localized fallback and unit regression test are in place. The final full review found no must-fix issues and one English Projects intro wording issue (“is verified”), corrected to “awaits verification” and checked in browser acceptance. A separate non-blocking pending-oriented CSS naming note on verified image-less cards remains deferred because copy and styling distinguish their states.
 
 ## Preview and screenshots
 
-- Current built preview (verified HTTP 200): https://4176-ide77yjn11wuyr9jm4mif-35fa7248.us2.manus.computer
+- Historical Phase 1 built preview (verified HTTP 200 at that time; not follow-up acceptance evidence): https://4176-ide77yjn11wuyr9jm4mif-35fa7248.us2.manus.computer
 - Historical local development endpoint (not the current preview): `http://127.0.0.1:5173/`.
-- The local endpoint was checked during earlier development. The final built-preview forwarding sweep returned HTTP 200 for all 10 route variants, with expected titles, canonical URLs, and `og:url` values; no browser page errors or failed requests were recorded.
+- The Phase 1 local endpoint and built-preview forwarding sweep were checked during earlier development. The historical sweep returned HTTP 200 for 10 route variants, with expected titles, canonical URLs, and `og:url` values; it does not cover the expanded repository list or new responsive acceptance matrix.
 
 Requested English and Persian captures (1440 px wide):
 
@@ -36,7 +36,7 @@ Latest review and built-preview captures:
 - Final built-preview English desktop capture: `/workspace/artifacts/ilivir3/final-forwarded-desktop-1440x1000-en.png`
 - Final built-preview Persian mobile capture: `/workspace/artifacts/ilivir3/final-forwarded-mobile-390x844-fa.png`
 
-## Showcase links and verification
+## Phase 1 showcase source checks (pre-expansion baseline)
 
 - **IVAI Bot:** [repository](https://github.com/ILIV007/IVAI-bot) · [public Telegram bot page](https://t.me/IVAI_Llm_bot)
 - **Void Ads:** [repository](https://github.com/ILIV007/Void-ads) · [public site](https://iliv007.github.io/Void-ads/)
@@ -44,11 +44,11 @@ Latest review and built-preview captures:
 - **Instagram:** [https://www.instagram.com/6lue_kn1gh7/](https://www.instagram.com/6lue_kn1gh7/) (plain social link only; no statement about who manages it)
 - **Eggino:** not verified. Public repository search returned no matching repository, and no exact public source, description, or demo has been confirmed. It appears by name only with “Details pending verification”; there is no project claim, image, or outbound action. Billy needs to supply an exact public project reference before the entry can be completed.
 
-The source register is [`docs/sources/2026-12-06-ilivir3-portfolio-sources.md`](../sources/2026-12-06-ilivir3-portfolio-sources.md).
+The Phase 1 and expanded source evidence is in [`docs/sources/2026-12-06-ilivir3-portfolio-sources.md`](../sources/2026-12-06-ilivir3-portfolio-sources.md). The expanded audit now records all 18 repositories as public, non-fork, unarchived, and on `main`, with README evidence and checked destination results.
 
-## Verification results
+## Historical verification results (Phase 1 pre-expansion baseline)
 
-The clean temporary copy was `/tmp/ilivir3-verify.ch2nth`, installed from the restored baseline lockfile. The latest `src/App.tsx` and CI workflow were copied into it before verification. Commands and results:
+For the Phase 1 baseline, the clean temporary copy was `/tmp/ilivir3-verify.ch2nth`, installed from the restored baseline lockfile. The latest `src/App.tsx` and CI workflow were copied into it before that verification. Commands and results:
 
 - `npx prettier --check .github/workflows/ci.yml` — exit 0; formatting passed.
 - `npm run test:route-metadata` — 3 passed, 0 failed. The tests cover valid single decoding, malformed `%E0` slug rejection, and root/trailing-slash normalization. The test imports the real TypeScript helper through Vite SSR.
@@ -58,7 +58,7 @@ The clean temporary copy was `/tmp/ilivir3-verify.ch2nth`, installed from the re
 - `git diff --check` — clean.
 - `npm audit --json` — exit 1: 8 affected package entries (7 moderate, 1 critical). All entries are development dependencies; no audit fix was applied.
 
-The final browser sweep checked `/`, `/projects`, `/projects/`, `/project/eggino`, `/project/ivai-bot/`, `/project/void-ads`, `/project/prime-agent`, `/services`, `/about`, and `/contact`. All returned 200 and the expected title/canonical/OG metadata. `/sitemap.xml`, `/site.webmanifest`, and `/og-image.svg` also returned 200. The sweep recorded zero page errors and zero failed requests.
+The Phase 1 browser sweep checked `/`, `/projects`, `/projects/`, `/project/eggino`, `/project/ivai-bot/`, `/project/void-ads`, `/project/prime-agent`, `/services`, `/about`, and `/contact`. All returned 200 and the expected title/canonical/OG metadata. `/sitemap.xml`, `/site.webmanifest`, and `/og-image.svg` also returned 200. The sweep recorded zero page errors and zero failed requests; it predates the expanded catalogue.
 
 The local checks ran under Node v24.22.1. CI is configured for `ubuntu-latest` and the repository’s `.nvmrc` Node version. The original local-only verification predated the push; afterward, GitHub reported 2/2 successful checks on the pre-handover PR head `0f6064d3503a9bcab0e17dd9e024fd684d9070fd` (Cloudflare Pages and CI/Lint, Type-check & Build).
 
@@ -103,9 +103,9 @@ Reachability assessment: none of the eight package paths is reachable from the s
 - The separate `/workspace/ILIVIR3-hub` checkout remains clean on `main`; no production files, Cloudflare configuration, accounts, or secrets were changed. No deployment or merge occurred.
 - Remaining items: obtain Eggino’s exact public source/demo; decide whether to address the 873.19 kB Three.js chunk warning; handle the baseline dev-tool audit advisories in a separately scoped dependency/security change; and verify malformed raw-URI behavior on the production host only if that later becomes in scope.
 
-## Complete working-tree file inventory
+## Phase 1 baseline working-tree inventory
 
-The files below are the exact feature-branch changes plus this handover; grouped by purpose for readability.
+The files below are the Phase 1 feature-branch changes as recorded at the original handover; this is not a current inventory of follow-up assets or modifications.
 
 **Workflow, project metadata, and public SEO:**
 
@@ -170,20 +170,84 @@ The files below are the exact feature-branch changes plus this handover; grouped
 - `.impeccable/review/second-review/home-fa-mobile-full.png`
 - `.impeccable/review/second-review/projects-fa-mobile-390-full.png`
 
-## Final PR and handover-only update — 2026-12-06
+## Phase 1 baseline PR and handover-only update — 2026-12-06
 
 The feature branch is pushed and remains open as draft PR #1 against `main`, with `feat/ilivir3-editorial-atelier` as the head. The verified PR head before this handover-only follow-up was `0f6064d3503a9bcab0e17dd9e024fd684d9070fd`; the follow-up commit changes only this handover document. The feature worktree and the separate `main` checkout were clean after the original PR push. No merge or deployment was performed.
 
-Fresh verification in the feature worktree immediately before committing:
+Historical Phase 1 verification in the feature worktree before the expanded catalogue and current UI follow-up; these results are not current acceptance evidence:
 
 - `npm test` — 6 passed, 0 failed.
 - `npm run lint`, `npm run typecheck`, `npm run build`, and `git diff --check` — all passed.
 - The production build retains the known advisory: the Three.js vendor chunk is 873.19 kB, above Vite’s 700 kB warning threshold.
-- Browser QA covered the six routes and Persian mobile. The latest desktop-only hero spacing sets the hero to 820 px at widths of at least 1041 px; in the 1440×1000 review, Selected Work begins at y=917 and the 3D artwork remains visible. The 1040 px breakpoint is unchanged, and the Persian 390×844 mobile screenshot remained pixel-identical with no horizontal overflow.
-- The current built preview returned HTTP 200 at `https://4176-ide77yjn11wuyr9jm4mif-35fa7248.us2.manus.computer`.
+- Historical Phase 1 browser QA covered six routes and Persian mobile. Its 1440×1000 capture showed the hero at 820 px and Selected Work beginning at y=917; the Persian 390×844 capture had no horizontal overflow. These checks predate the current follow-up and do not establish its browser acceptance.
+- The Phase 1 built preview returned HTTP 200 at `https://4176-ide77yjn11wuyr9jm4mif-35fa7248.us2.manus.computer` at that time. It is not the current follow-up preview and must not be treated as proof that it serves the latest output.
 
 No merge or deployment was performed. Cloudflare, production, and secrets were not changed.
 
 ---
+
+**Agent: Billy**
+
+## Follow-up scope resolution — expanded catalogue (2026-12-06)
+
+Billy approved a complete organized catalogue from these 18 candidate repositories: `arkeen-serpent`, `Cv-website`, `Donate`, `ILIV007` (profile repo), `ILIVIR3-hub`, `IVAI-App`, `IVAI-bot`, `Lyra`, `MeridianFeed`, `pixellores`, `Prime-agent`, `Proxiv3`, `Smart-Alarm-IoT`, `Store-Management-SQL`, `TradeAgentIV`, `Void-ads`, `win-opt`, and `Zoom-SALK`. Each must be confirmed public and non-fork before it is used. Purpose summaries and live links must come from public README evidence/current URLs; if a README is blank, a verified public title and repository link may appear without a summary. No private repo content or invented descriptions may be used. Eggino remains pending verification. The full list belongs on Projects with data-driven detail pages; Home highlights remain selective, and `ILIV007` is the only personal identity in public copy.
+
+Pino confirms the five Sity sites are not live yet. They remain completely excluded until Pino supplies exact successful Pages URLs plus a purpose-to-URL mapping. Sity source code, the separate Cloudflare account, deployment configuration, production, and any deployment action remain outside scope. No placeholders or prospective claims may be added.
+
+At this earlier checkpoint, the updated plan and expanded source audit were still pending review. The initial Aino batch named here (`ivai-bot-promo.jpg`, `void-ads-promo.jpg`, and `prime-agent-promo.jpg`) was not integrated; it is superseded by the verified replacements documented below. No merge or deployment occurred.
+
+## Tooling note during follow-up
+
+The first Python Playwright smoke attempt could not launch because its default bundled Chromium executable is missing; `/usr/bin/chromium` is installed and the test harness must target that executable explicitly. Impeccable context loading did not run because its launcher was invoked with a Python interpreter; per the skill instruction it will not be retried, and project context will be read directly from existing files. No browser baseline should be treated as passed until a fresh browser run completes.
+
+## Latest artwork direction — 2026-12-06
+
+Billy's latest correction supersedes the earlier Aino-asset plan: retain the original tested `public/images/portfolio/prime-agent.webp`; do not use the newly generated Prime Agent crystal or earlier generic IVAI/Void artwork. The approved replacement IVAI Bot composition is based on its public Telegram profile image; the Void Ads composition is based on the official repository icon. Both are promotional art, not product screenshots. Their URLs, exact dimensions, byte sizes, and hashes are recorded in the source register. Keep the ILIVIR3 logo separate and unchanged. The corrected plan has passed internal review; the completed source audit and current implementation status are summarized below.
+
+## Fresh preview and screenshot matrix — 2026-12-06
+
+Billy requires a new preview built from the final updated production output; the old `4176` service returning HTTP 200 is not evidence that it serves the latest code. After the follow-up changes, run a fresh build, start a separate preview on a free port with the correct temporary host allowlist, leave older preview services untouched, and verify both local and forwarded HTTPS routes against the latest output. Capture Home, Projects, one project detail that exists in the final data, Services, About, and Contact in English desktop and Persian mobile (390px), plus a separate Persian 320px layout check. Record the exact preview URL and route/viewport coverage. Do not claim browser QA passed until the supported browser run actually passes.
+
+## Historical pre-implementation checkpoint — 2026-12-06
+
+The read-only catalogue audit is complete for all 18 approved repositories. Each repository was confirmed public, non-fork, unarchived, and on `main`; public README evidence and checked project-facing destinations (including HTTP result/title or why a link is not a demo) are recorded in the source register. No private content was accessed. The five Sity products remain excluded; Eggino remains name-only and pending verification.
+
+The replacement media files are `public/images/portfolio/ivai-bot-promo.jpg` (2368×1776, 771,101 bytes, SHA-256 `547603cfe20849ab3b31dd02d5790765e3d9a04375b5b43212ab60694932e84b`) and `public/images/portfolio/void-ads-promo.jpg` (2368×1776, 637,077 bytes, SHA-256 `2db5ced3986a93cf2bf426fcb07c902d6338be1d98a787b765d665b68c11373f`). Their official source mappings and direct source checks are in the source register. The app data/UI has not yet been changed to use the replacement media or expanded catalogue.
+
+Work remains on `feat/ilivir3-editorial-atelier` and draft PR #1. The next work is implementation, then a fresh build and separate preview, complete route/viewport browser QA, and updated handover. No merge, deployment, Cloudflare, production, or Sity change has occurred.
+
+## Final follow-up acceptance — 2026-12-06
+
+### Branch and release boundary
+
+The reviewed code and screenshots are prepared on `feat/ilivir3-editorial-atelier`; branch commit and push to the existing draft [PR #1](https://github.com/ILIV007/ILIVIR3-hub/pull/1) are pending final diff review. The PR targets `main` and must remain a draft. Do not merge or deploy. The separate production checkout, production site, Cloudflare configuration, and all five Sity products remain unchanged.
+
+The catalogue contains the 18 approved public, non-fork repositories documented in the source register. Eggino remains name-only and pending verification; it has no project link, image, or invented summary. The public-copy scan for “Iliya” and “ایلیا” returned no matches in `src`, `index.html`, `public`, or `README.md`; `ILIV007` is the only personal identity used in public copy. The original Prime Agent artwork blob is unchanged (`873598f01e57029cf5b2714b9f4a4310cdc4db8e`). The ILIVIR3 mark remains a separate brand asset, not project artwork.
+
+### Final checks
+
+- `npm test`: 13 passed, 0 failed, including the new bilingual Eggino route-SEO fallback regression test.
+- After the final copy correction, `npm run lint`, `npx tsc --noEmit`, `git diff --check`, and `npx vite build` passed. The direct Vite build regenerated production output without invoking the project’s cleanup helper. Targeted Prettier checks of changed TypeScript/test files passed. The approved plan already failed Prettier at the branch base; it was not broadly reformatted.
+- The build retains Vite's advisory that the Three.js vendor chunk is 873.19 kB (235.64 kB gzip), above the 700 kB warning threshold.
+- `npm audit` exits 1: 8 development-dependency package entries, 7 moderate and 1 critical. No audit fix or dependency update was applied.
+- Browser acceptance against the rebuilt preview: 56 route checks, 13 screenshots, all 18 verified project detail routes in English and Persian, and Eggino detail in both languages; zero overflow at 320, 360, 390, 430, 768, 1024, and 1440 px; no page errors, console errors, or failed requests. All 11 functional checks passed, including the corrected English Eggino pending-status copy, filters, contact/project links, mobile menu focus/escape behavior, language persistence, local fonts, reduced-motion/mobile 3D deferral, and WebGL poster fallback.
+- A separate browser check confirmed Eggino's rendered `<meta name="description">` is English in English mode and Persian in Persian mode. The local unit regression test also evaluates the same metadata helper in both languages.
+- Local preview: `http://127.0.0.1:4190/`. Forwarded review preview: `https://4190-ide77yjn11wuyr9jm4mif-35fa7248.us2.manus.computer/`. After the final rebuild, local `/`, local `/project/eggino`, and forwarded `/` each returned HTTP 200.
+- Impeccable's detector was run once on 12 changed UI files, using regex checks; parsed-page checks were skipped. It was not rerun. The screenshots were manually reviewed, including crops of Persian Projects after the missing-artwork-copy fix.
+- The final full Ponytail review found no must-fix defects. Its one should-fix—English Projects text implying Eggino's source was verified—has been corrected and browser-asserted. The optional `pending` CSS class naming note remains deferred; it affects layout selectors only and does not mislabel sparse verified cards.
+
+The fresh 13-capture matrix is under `.impeccable/review/follow-up-acceptance/`:
+
+- English desktop 1440×1000: `home-en-desktop-1440x1000.png`, `projects-en-desktop-1440x1000.png`, `ivai-bot-en-desktop-1440x1000.png`, `services-en-desktop-1440x1000.png`, `about-en-desktop-1440x1000.png`, `contact-en-desktop-1440x1000.png`.
+- Persian mobile 390×844: `home-fa-mobile-390x844.png`, `projects-fa-mobile-390x844.png`, `ivai-bot-fa-mobile-390x844.png`, `services-fa-mobile-390x844.png`, `about-fa-mobile-390x844.png`, `contact-fa-mobile-390x844.png`.
+- Persian Home mobile 320×800: `home-fa-mobile-320x800.png`.
+
+The generated `qa-results.json` was used for acceptance but is excluded from the PR because it contains sandbox-specific absolute paths; the verified route and screenshot counts are recorded here.
+
+### Remaining items
+
+1. Eggino needs an exact public source before any additional facts, media, or outbound actions can be added.
+2. The large Three.js bundle warning and development-only audit advisories remain for a separately scoped performance/dependency change.
+3. The pending-oriented CSS class names on verified image-less cards remain a non-blocking cleanup item.
 
 **Agent: Billy**
