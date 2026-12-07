@@ -285,3 +285,8 @@ This is the current Sity status and supersedes earlier Sity-exclusion checkpoint
 **Release boundary and open items:** work remains on `feat/ilivir3-editorial-atelier` and the existing open/draft [PR #1](https://github.com/ILIV007/ILIVIR3-hub/pull/1). The current changes are intended only for that branch/PR. No merge or ILIVIR3 production deployment occurred; production, Cloudflare, and the separate Sity repository/account/deployments are unchanged. Eggino still needs an exact public source before details, images, or outbound actions can be added. The 873.19 kB Three.js warning and previously recorded development-only audit advisories remain separate future work.
 
 **Agent: Billy**
+
+
+### Branch update after Sity acceptance — 2026-12-07
+
+The reviewed Sity implementation and acceptance files were committed as `cd49e32355618b54d0aa27d520b5590e7bd1e3ba` (`feat(portfolio): add five Sity site entries`) and pushed to `feat/ilivir3-editorial-atelier`. Existing [PR #1](https://github.com/ILIV007/ILIVIR3-hub/pull/1) remains open and draft, targeting `main`. The acceptance record is included in the subsequent handover update on the same branch. No merge or deployment was performed.

@@ -193,3 +193,8 @@ All six Sity follow-up implementation and acceptance steps are complete.
 - [x] Updated this plan and the handover with the current Sity evidence and follow-up acceptance. Changes remain limited to the existing feature branch and draft PR #1; no merge, deployment, production, Cloudflare, or Sity source/account changes are in scope.
 
 The fresh acceptance run passed `npm test` (14/14), lint, typecheck, targeted Prettier checks, `git diff --check`, and the production build. Vite retains its existing Three.js chunk-size advisory at 873.19 kB. The final Impeccable detector returned an empty finding list. Open items remain Eggino source verification and the previously recorded bundle-size/development-tool advisory follow-ups; no dependency change was made here.
+
+
+### Branch status after acceptance — 2026-12-07
+
+The Sity implementation and acceptance files were committed as `cd49e32355618b54d0aa27d520b5590e7bd1e3ba` (`feat(portfolio): add five Sity site entries`) and pushed to `feat/ilivir3-editorial-atelier`. Existing draft PR #1 remains open against `main`; its state and the exact acceptance evidence are recorded in the handover. No merge, production deployment, Cloudflare change, or Sity repository/account change occurred.
