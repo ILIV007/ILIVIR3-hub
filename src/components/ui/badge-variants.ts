@@ -1,9 +1,8 @@
-import type { ProjectStatus } from "@data/projects";
-
 export type BadgeVariant = "active" | "beta" | "info" | "default" | "dev" | "archived";
+export type BadgeStatus = "Active" | "Beta" | "Archived" | "In Development";
 
-/** Map a ProjectStatus to a Badge variant. */
-export function statusToBadgeVariant(status: ProjectStatus): BadgeVariant {
+/** Map a generic status label to its matching badge variant. */
+export function statusToBadgeVariant(status: BadgeStatus): BadgeVariant {
   switch (status) {
     case "Active":
       return "active";

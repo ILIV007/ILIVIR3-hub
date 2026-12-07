@@ -21,8 +21,8 @@ export function usePrefersReducedMotion(): boolean {
 }
 
 /**
- * Observe an element and report when it first enters the viewport.
- * Used to lazy-mount heavy Canvas scenes.
+ * Track whether an element is in the viewport.
+ * Used to lazy-mount and pause heavy Canvas scenes.
  */
 export function useInView(
   ref: RefObject<Element | null>,
@@ -32,20 +32,15 @@ export function useInView(
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || inView) return;
+    if (!el) return;
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
-        if (entry.isIntersecting) {
-          setInView(true);
-          observer.disconnect();
-          break;
-        }
+        setInView(entry.isIntersecting);
       }
     }, options);
     observer.observe(el);
     return () => observer.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ref, inView]);
+  }, [ref, options]);
 
   return inView;
 }

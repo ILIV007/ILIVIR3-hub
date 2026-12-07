@@ -2,7 +2,6 @@ import { motion } from "motion/react";
 import { Link } from "react-router-dom";
 import { SectionTitle } from "@components/ui/SectionTitle";
 import { Badge } from "@components/ui/Badge";
-import { statusToBadgeVariant } from "@components/ui/badge-variants";
 import { Button } from "@components/ui/Button";
 import { projects } from "@data/projects";
 import type { Project } from "@data/projects";
@@ -30,34 +29,34 @@ interface AiFeature {
 const features: AiFeature[] = [
   {
     icon: Brain,
-    title: "Multi-Model AI",
-    titleFa: "چند مدل AI",
-    desc: "Gemini + OpenRouter with automatic failover and parallel provider race.",
-    descFa: "Gemini + OpenRouter با فیل‌اور خودکار و ریس موازی provider‌ها.",
+    title: "Telegram AI",
+    titleFa: "هوش مصنوعی تلگرام",
+    desc: "IVAI Bot's public repository documents the Telegram assistant and its intended workflows.",
+    descFa: "مخزن عمومی IVAI Bot دستیار تلگرام و جریان‌های کاری موردنظر آن را مستند می‌کند.",
     accent: "cyan",
   },
   {
     icon: MessageSquare,
-    title: "Content Engines",
-    titleFa: "موتورهای محتوا",
-    desc: "AI Admin and Fredy: collect, clean, rewrite and publish to Telegram channels.",
-    descFa: "AI Admin و Fredy: جمع‌آوری، پاکسازی، بازنویسی و انتشار در کانال‌های تلگرام.",
+    title: "Browser extension",
+    titleFa: "افزونهٔ مرورگر",
+    desc: "Void Ads' README describes ad blocking, consent-prompt rejection, and separate browsing identities.",
+    descFa: "README پروژهٔ Void Ads مسدودسازی تبلیغات، رد درخواست‌های رضایت و هویت‌های مرور جداگانه را شرح می‌دهد.",
     accent: "purple",
   },
   {
     icon: Zap,
-    title: "Emotion Engine",
-    titleFa: "موتور احساسات",
-    desc: "Real-time market psychology from BTC/ETH action, Fear & Greed Index, BTC dominance.",
-    descFa: "روانشناسی لحظه‌ای بازار از روی قیمت BTC/ETH، شاخص Fear & Greed و سلطه BTC.",
+    title: "Agent skills",
+    titleFa: "مهارت‌های ایجنت",
+    desc: "Prime Agent presents a curated skill collection with a machine-readable manifest.",
+    descFa: "Prime Agent مجموعه‌ای گزینش‌شده از مهارت‌ها را همراه با مانیفست ماشین‌خوان ارائه می‌کند.",
     accent: "cyan",
   },
   {
     icon: Sparkles,
-    title: "Prompt Engineering",
-    titleFa: "مهندسی پرامپت",
-    desc: "Lyra: 4-D methodology to turn raw ideas into precision-crafted prompts.",
-    descFa: "Lyra: روش ۴ مرحله‌ای برای تبدیل ایده خام به پرامپت حرفه‌ای.",
+    title: "Verification status",
+    titleFa: "وضعیت راستی‌آزمایی",
+    desc: "Eggino remains listed by name only until a public source can be verified.",
+    descFa: "Eggino فقط با نام نمایش داده می‌شود تا زمانی که منبع عمومی آن قابل‌راستی‌آزمایی باشد.",
     accent: "purple",
   },
 ];
@@ -80,26 +79,20 @@ const accentBorder: Record<"cyan" | "purple", string> = {
 export function AISystems() {
   const { t, lang, dir } = useLang();
   const arrow = dir === "rtl" ? <ArrowRight className="w-3.5 h-3.5 rotate-180" /> : <ArrowRight className="w-3.5 h-3.5" />;
-
-  // Pick the AI-bots we want to spotlight (excluding the more "infra" ones like Hades-Army)
-  const spotlightSlugs = ["ai-admin", "tradeagent-iv", "lyra", "fredy-admin", "ivai-bot"];
-  const spotlight: Project[] = spotlightSlugs
-    .map((slug) => projects.find((p) => p.slug === slug))
-    .filter((p): p is Project => Boolean(p));
+  const spotlight: Project[] = projects.filter((project) => project.slug === "ivai-bot");
 
   return (
     <section className="relative py-20 px-4 overflow-hidden">
       <div className="max-w-6xl mx-auto">
         <SectionTitle
-          title={t("AI Systems", "سیستم‌های AI")}
-          subtitle={t("Intelligent bots and AI-powered tools for Telegram and beyond", "ربات‌های هوشمند و ابزارهای AI برای تلگرام و فراتر از آن")}
+          title={t("Public projects", "پروژه‌های عمومی")}
+          subtitle={t("Evidence-backed work across Telegram AI, browser tools, and agent resources", "کارهای مستند در زمینهٔ هوش مصنوعی تلگرام، ابزارهای مرورگر و منابع ایجنت")}
         />
 
-        {/* Spotlight bot cards — 2-col on md, single col on mobile */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
           {spotlight.map((bot, i) => {
-            const Icon = bot.category === "Finance" ? Zap : Bot;
-            const accent = bot.category === "Finance" ? "purple" : "cyan";
+            const Icon = bot.category === "AI & assistants" ? Zap : Bot;
+            const accent = bot.category === "AI & assistants" ? "purple" : "cyan";
             return (
               <motion.div
                 key={bot.slug}
@@ -116,14 +109,8 @@ export function AISystems() {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 mb-1 flex-wrap">
                       <h3 className="text-lg font-bold text-white">{lang === "fa" ? bot.titleFa : bot.title}</h3>
-                      <Badge variant={statusToBadgeVariant(bot.status)}>{bot.status}</Badge>
+                      <Badge variant="info">{lang === "fa" ? bot.categoryFa : bot.category}</Badge>
                     </div>
-                    {bot.version && (
-                      <p className={`text-xs font-mono mb-2 ${accentText[accent]}`}>
-                        v{bot.version}
-                        {bot.telegram && <span className="text-navy-500"> · {bot.telegram.replace("https://t.me/", "@")}</span>}
-                      </p>
-                    )}
                     <p className="text-navy-300 text-sm leading-relaxed line-clamp-3">
                       {lang === "fa" ? bot.shortDescFa : bot.shortDesc}
                     </p>
@@ -131,9 +118,9 @@ export function AISystems() {
                 </div>
 
                 <div className="mt-5 flex items-center gap-2 flex-wrap">
-                  {bot.telegram && (
+                  {bot.telegramBot && (
                     <Button
-                      href={bot.telegram}
+                      href={bot.telegramBot}
                       variant={accent === "cyan" ? "primary" : "secondary"}
                       size="sm"
                       icon={<TelegramIcon className="w-3.5 h-3.5" />}
@@ -141,9 +128,9 @@ export function AISystems() {
                       {t("Open Bot", "باز کردن ربات")}
                     </Button>
                   )}
-                  {bot.github && (
-                    <Button href={bot.github} variant="ghost" size="sm" icon={<ExternalLink className="w-3.5 h-3.5" />}>
-                      {t("Source", "سورس کد")}
+                  {bot.repository && (
+                    <Button href={bot.repository} variant="ghost" size="sm" icon={<ExternalLink className="w-3.5 h-3.5" />}>
+                      {t("Source", "منبع")}
                     </Button>
                   )}
                   <Link
@@ -158,27 +145,24 @@ export function AISystems() {
           })}
         </div>
 
-        {/* Feature grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {features.map((f, i) => {
-            const Icon = f.icon;
+          {features.map((feature, index) => {
+            const Icon = feature.icon;
             return (
               <motion.div
-                key={i}
+                key={feature.title}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.35, delay: i * 0.08 }}
-                className={`min-w-0 p-4 rounded-xl bg-white/5 border border-white/5 ${accentBorder[f.accent]} transition-colors`}
+                transition={{ duration: 0.35, delay: index * 0.08 }}
+                className={`min-w-0 p-4 rounded-xl bg-white/5 border border-white/5 ${accentBorder[feature.accent]} transition-colors`}
               >
                 <div className="flex items-center gap-2 mb-2">
-                  <Icon className={`w-4 h-4 ${accentText[f.accent]}`} />
-                  <h4 className="text-sm font-semibold text-white">
-                    {lang === "fa" ? f.titleFa : f.title}
-                  </h4>
+                  <Icon className={`w-4 h-4 ${accentText[feature.accent]}`} />
+                  <h4 className="text-sm font-semibold text-white">{lang === "fa" ? feature.titleFa : feature.title}</h4>
                 </div>
                 <p className="text-xs text-navy-400 leading-relaxed">
-                  {lang === "fa" ? f.descFa : f.desc}
+                  {lang === "fa" ? feature.descFa : feature.desc}
                 </p>
               </motion.div>
             );

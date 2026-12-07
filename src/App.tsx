@@ -1,60 +1,94 @@
 import { lazy, Suspense } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 import { Navbar } from "@components/layout/Navbar";
 import { Footer } from "@components/layout/Footer";
 import { ScrollProgress } from "@components/layout/ScrollProgress";
 import { Home } from "@pages/Home";
 import { ErrorBoundary } from "@components/ErrorBoundary";
 import { Seo } from "@components/Seo";
+import { useLang } from "@context/useLang";
+import { getProjectBySlug } from "@data/projects";
+import { decodeProjectSlug, normalizeRoutePath } from "./utils/routeMetadata";
+import { getProjectRouteMetadata } from "./utils/projectSeo";
 
-// Lazy-load secondary routes — keeps the Home bundle small.
-const Projects = lazy(() => import("@pages/Projects").then((m) => ({ default: m.Projects })));
-const ProjectDetails = lazy(() => import("@pages/ProjectDetails").then((m) => ({ default: m.ProjectDetails })));
-const Lab = lazy(() => import("@pages/Lab").then((m) => ({ default: m.Lab })));
-const NotFound = lazy(() => import("@pages/NotFound").then((m) => ({ default: m.NotFound })));
-
-function PageFallback() {
-  return (
-    <div className="min-h-[60vh] flex items-center justify-center">
-      <div
-        className="w-8 h-8 border-2 border-accent-cyan/30 border-t-accent-cyan rounded-full animate-spin"
-        aria-label="Loading"
-      />
-    </div>
-  );
-}
+const Projects = lazy(() => import("@pages/Projects").then((module) => ({ default: module.Projects })));
+const ProjectDetails = lazy(() =>
+  import("@pages/ProjectDetails").then((module) => ({ default: module.ProjectDetails })),
+);
+const Services = lazy(() => import("@pages/Services").then((module) => ({ default: module.Services })));
+const About = lazy(() => import("@pages/About").then((module) => ({ default: module.About })));
+const Contact = lazy(() => import("@pages/Contact").then((module) => ({ default: module.Contact })));
+const NotFound = lazy(() => import("@pages/NotFound").then((module) => ({ default: module.NotFound })));
 
 const routeMeta: Record<string, { title: string; description: string }> = {
   "/": {
-    title: "Tech Command Center",
-    description: "AI Systems, Open Source & Experimental Tech by ILIV007 — central hub for the ILIVIR3 Telegram bot ecosystem.",
+    title: "Software projects & digital resources",
+    description:
+      "A portfolio by ILIV007 featuring selected work from 18 projects linked to checked public repositories, five Sity site entries, and Eggino listed by name only pending verification.",
   },
   "/projects": {
     title: "Projects",
-    description: "Explore all ILIVIR3 projects — Telegram bots, AI tools, games, and web experiments by ILIV007.",
+    description:
+      "Explore 18 projects linked to checked public repositories and five Sity site entries. Eggino is listed by name only while its source awaits verification.",
   },
-  "/lab": {
-    title: "Experimental Zone",
-    description: "Coming soon: experimental projects and new ideas from ILIVIR3.",
+  "/services": {
+    title: "Ways to collaborate",
+    description:
+      "Explore collaboration areas reflected in ILIV007's public software, automation, AI, browser-tool, and research projects.",
+  },
+  "/about": {
+    title: "About ILIVIR3",
+    description:
+      "Learn about ILIVIR3, the portfolio of ILIV007, and the public sources behind its project listings.",
+  },
+  "/contact": {
+    title: "Contact",
+    description:
+      "Contact ILIVIR3 about a collaboration idea, a public project, or a professional connection.",
   },
   "/404": {
-    title: "Page Not Found",
-    description: "The page you are looking for does not exist — it was devoured by a wormhole.",
+    title: "Page not found",
+    description: "The requested ILIVIR3 page could not be found.",
   },
 };
 
 function CurrentRouteSeo() {
   const location = useLocation();
-  const meta = routeMeta[location.pathname] ?? {
-    title: undefined,
-    description: undefined,
-  };
-  return <Seo title={meta.title} description={meta.description} path={location.pathname} />;
+  const { lang } = useLang();
+  const detailMatch = location.pathname.match(/^\/project\/([^/]+)\/?$/);
+  const slug = detailMatch ? decodeProjectSlug(detailMatch[1]) : undefined;
+  const project = slug ? getProjectBySlug(slug) : undefined;
+  const meta = project
+    ? getProjectRouteMetadata(project, lang)
+    : detailMatch
+      ? routeMeta["/404"]
+      : (routeMeta[normalizeRoutePath(location.pathname)] ?? routeMeta["/404"]);
+
+  return (
+    <Seo title={meta.title} description={meta.description} path={normalizeRoutePath(location.pathname)} />
+  );
+}
+
+function PageFallback() {
+  const { lang } = useLang();
+  return (
+    <div className="page-fallback" role="status" aria-live="polite">
+      {lang === "fa" ? "در حال بارگذاری صفحه…" : "Loading page…"}
+    </div>
+  );
+}
+
+function LazyPage({ children }: { children: React.ReactNode }) {
+  return (
+    <ErrorBoundary fallback={<PageFallback />}>
+      <Suspense fallback={<PageFallback />}>{children}</Suspense>
+    </ErrorBoundary>
+  );
 }
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-deep-navy text-white overflow-x-hidden">
+    <div className="app-shell">
       <CurrentRouteSeo />
       <ScrollProgress />
       <Navbar />
@@ -63,51 +97,57 @@ export default function App() {
         <Route
           path="/projects"
           element={
-            <ErrorBoundary fallback={<PageFallback />}>
-              <Suspense fallback={<PageFallback />}>
-                <Projects />
-              </Suspense>
-            </ErrorBoundary>
+            <LazyPage>
+              <Projects />
+            </LazyPage>
           }
         />
         <Route
           path="/project/:slug"
           element={
-            <ErrorBoundary fallback={<PageFallback />}>
-              <Suspense fallback={<PageFallback />}>
-                <ProjectDetails />
-              </Suspense>
-            </ErrorBoundary>
+            <LazyPage>
+              <ProjectDetails />
+            </LazyPage>
           }
         />
         <Route
-          path="/lab"
+          path="/services"
           element={
-            <ErrorBoundary fallback={<PageFallback />}>
-              <Suspense fallback={<PageFallback />}>
-                <Lab />
-              </Suspense>
-            </ErrorBoundary>
+            <LazyPage>
+              <Services />
+            </LazyPage>
+          }
+        />
+        <Route
+          path="/about"
+          element={
+            <LazyPage>
+              <About />
+            </LazyPage>
+          }
+        />
+        <Route
+          path="/contact"
+          element={
+            <LazyPage>
+              <Contact />
+            </LazyPage>
           }
         />
         <Route
           path="/404"
           element={
-            <ErrorBoundary fallback={<PageFallback />}>
-              <Suspense fallback={<PageFallback />}>
-                <NotFound />
-              </Suspense>
-            </ErrorBoundary>
+            <LazyPage>
+              <NotFound />
+            </LazyPage>
           }
         />
         <Route
           path="*"
           element={
-            <ErrorBoundary fallback={<PageFallback />}>
-              <Suspense fallback={<PageFallback />}>
-                <NotFound />
-              </Suspense>
-            </ErrorBoundary>
+            <LazyPage>
+              <NotFound />
+            </LazyPage>
           }
         />
       </Routes>

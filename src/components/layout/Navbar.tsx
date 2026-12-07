@@ -1,124 +1,94 @@
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Globe, Menu, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { motion, AnimatePresence } from "motion/react";
-import { Github, Menu, X, Globe } from "lucide-react";
 import { useLang } from "@context/useLang";
 
 const navLinks = [
   { to: "/", label: "Home", labelFa: "خانه" },
   { to: "/projects", label: "Projects", labelFa: "پروژه‌ها" },
-  { to: "/lab", label: "Lab", labelFa: "آزمایشگاه" },
+  { to: "/services", label: "Services", labelFa: "خدمات" },
+  { to: "/about", label: "About", labelFa: "درباره" },
+  { to: "/contact", label: "Contact", labelFa: "تماس" },
 ];
 
-const MOBILE_MENU_ID = "mobile-menu";
+const MOBILE_MENU_ID = "primary-navigation-mobile";
 
 export function Navbar() {
   const { lang, toggleLang } = useLang();
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
-  // Close the mobile menu on Escape
   useEffect(() => {
     if (!menuOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
-  // Close the mobile menu when the route changes
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [location.pathname]);
+  useEffect(() => setMenuOpen(false), [location.pathname]);
+
+  const isActive = (to: string) =>
+    location.pathname === to || (to === "/projects" && location.pathname.startsWith("/project/"));
+  const linkLabel = (link: (typeof navLinks)[number]) => lang === "fa" ? link.labelFa : link.label;
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-deep-navy/80 backdrop-blur-md">
-      <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2" aria-label="ILIVIR3 home">
-          <span className="text-xl font-bold gradient-text">ILIVIR3</span>
-        </Link>
+    <header className="site-header">
+      <nav className="site-nav" aria-label={lang === "fa" ? "پیمایش اصلی" : "Primary navigation"}>
+        <div className="site-nav__inner">
+          <Link to="/" className="site-brand" aria-label={lang === "fa" ? "خانهٔ ILIVIR3" : "ILIVIR3 home"}>
+            <span className="site-brand__mark" aria-hidden="true">I</span>
+            <span>ILIVIR3</span>
+          </Link>
 
-        <div className="hidden md:flex items-center gap-6">
-          {navLinks.map((link) => {
-            const isActive = location.pathname === link.to;
-            return (
-              <Link
-                key={link.to}
-                to={link.to}
-                aria-current={isActive ? "page" : undefined}
-                className={`text-sm font-medium transition-colors ${
-                  isActive ? "text-accent-cyan" : "text-navy-400 hover:text-white"
-                }`}
-              >
-                {lang === "fa" ? link.labelFa : link.label}
+          <div className="site-nav__links">
+            {navLinks.map((link) => (
+              <Link key={link.to} to={link.to} aria-current={isActive(link.to) ? "page" : undefined} className={`site-nav__link${isActive(link.to) ? " is-active" : ""}`}>
+                {linkLabel(link)}
               </Link>
-            );
-          })}
+            ))}
+          </div>
+
+          <div className="site-nav__actions">
+            <button className="site-nav__language" type="button" onClick={toggleLang} aria-label={lang === "en" ? "Switch to Persian" : "Switch to English"}>
+              <Globe aria-hidden="true" />
+              <span>{lang === "en" ? "FA" : "EN"}</span>
+            </button>
+            <Link to="/contact" className="site-nav__cta">
+              {lang === "fa" ? "همکاری" : "Collaborate"}
+              <ArrowUpRight aria-hidden="true" />
+            </Link>
+            <button
+              ref={menuButtonRef}
+              className="site-nav__menu-toggle"
+              type="button"
+              aria-label={menuOpen ? (lang === "fa" ? "بستن منو" : "Close menu") : (lang === "fa" ? "بازکردن منو" : "Open menu")}
+              aria-expanded={menuOpen}
+              aria-controls={MOBILE_MENU_ID}
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+            </button>
+          </div>
         </div>
 
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={toggleLang}
-            aria-label={lang === "en" ? "Switch to Persian" : "Switch to English"}
-            className="flex items-center justify-center gap-1 min-h-11 min-w-11 px-2 text-xs text-navy-400 hover:text-accent-cyan transition-colors"
-          >
-            <Globe className="w-3.5 h-3.5" />
-            {lang === "en" ? "FA" : "EN"}
-          </button>
-          <a
-            href="https://github.com/ILIV007"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub profile"
-            className="flex items-center justify-center w-11 h-11 text-navy-400 hover:text-white transition-colors"
-          >
-            <Github className="w-5 h-5" />
-          </a>
-          <button
-            type="button"
-            className="md:hidden flex items-center justify-center w-11 h-11 text-navy-400 hover:text-white"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            aria-controls={MOBILE_MENU_ID}
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+        <div id={MOBILE_MENU_ID} className="site-nav__mobile-menu" hidden={!menuOpen}>
+          {navLinks.map((link) => (
+            <Link key={link.to} to={link.to} aria-current={isActive(link.to) ? "page" : undefined} className={`site-nav__mobile-link${isActive(link.to) ? " is-active" : ""}`}>
+              {linkLabel(link)}
+            </Link>
+          ))}
+          <Link to="/contact" className="site-nav__mobile-cta">
+            {lang === "fa" ? "شروع گفت‌وگو" : "Start a conversation"}
+            <ArrowUpRight aria-hidden="true" />
+          </Link>
         </div>
-      </div>
-
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            id={MOBILE_MENU_ID}
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t border-white/5 bg-deep-navy/95 overflow-hidden"
-          >
-            <div className="px-4 py-3 space-y-2">
-              {navLinks.map((link) => {
-                const isActive = location.pathname === link.to;
-                return (
-                  <Link
-                    key={link.to}
-                    to={link.to}
-                    onClick={() => setMenuOpen(false)}
-                    aria-current={isActive ? "page" : undefined}
-                    className={`block text-sm py-1 ${
-                      isActive ? "text-accent-cyan" : "text-navy-400"
-                    }`}
-                  >
-                    {lang === "fa" ? link.labelFa : link.label}
-                  </Link>
-                );
-              })}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
+      </nav>
+    </header>
   );
 }
