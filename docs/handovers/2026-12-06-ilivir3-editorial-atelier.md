@@ -263,3 +263,25 @@ The generated `qa-results.json` was used for acceptance but is excluded from the
 3. The pending-oriented CSS class names on verified image-less cards remain a non-blocking cleanup item.
 
 **Agent: Billy**
+
+
+## Sity portfolio follow-up acceptance — 2026-12-07
+
+This is the current Sity status and supersedes earlier Sity-exclusion checkpoints above. Five verified Sity sites are now represented as site-only portfolio products. The original 18 repository-backed records are preserved; Eggino remains name-only and pending verification. The exact source evidence, authentic screenshot provenance, caveats, sizes, and hashes are in [`docs/sources/2026-12-06-ilivir3-portfolio-sources.md`](../sources/2026-12-06-ilivir3-portfolio-sources.md).
+
+**Canonical site mappings:** [Launch](https://sity-launch.pages.dev/) (fictional launch-planning workspace); [Pulse](https://sity-pulse.pages.dev/) (synthetic analytics demo); [Atlas](https://sity-atlas.pages.dev/) (five sample visual field notes in an interactive gallery); [Learn](https://sity-learn.pages.dev/) (fictional sample learning library); [Flow](https://sity-flow.pages.dev/) (local-only guided request intake demo that sends nothing). Only these canonical URLs are used. Pulse's generated deployment-specific hostname still has a TLS handshake issue; its canonical Pages URL is the verified link. No Sity repository URL, source, account, deployment, or ownership claim was added or changed.
+
+**Implementation and change inventory:** five bilingual project records were added to `src/data/projects.ts`; each has a canonical site URL, concise EN/FA copy, a locally stored authentic screenshot, descriptive EN/FA alt text and media notes, and a demo/sample caveat. The records have no repository URL. The Projects introduction, About copy, home/Projects route descriptions, default SEO description, and JSON-LD now distinguish 18 repository-linked projects from five Sity site entries and Eggino's pending state. README counts/categories, the source register, the approved plan, and this handover were updated. Offline regression tests assert the exact site-only mapping and local image assets. New image assets: `public/images/portfolio/sity-launch.webp`, `sity-pulse.webp`, `sity-atlas.webp`, `sity-learn.webp`, and `sity-flow.webp`.
+
+**Fresh verification:**
+
+- `npm test` — 14 passed, 0 failed. `npm run lint`, `npm run typecheck`, targeted Prettier checks for changed TypeScript/test files, `git diff --check`, and `npm run build` all passed.
+- The build retains the existing Vite advisory for the Three.js vendor chunk: 873.19 kB (235.64 kB gzip), above the 700 kB threshold. No dependency update was made. The existing baseline record notes development-tool audit advisories; this Sity-only follow-up did not rerun or modify dependencies.
+- A fresh Vite preview of the rebuilt output returned HTTP 200 on both local `http://127.0.0.1:4176/` and forwarded `https://4176-ide77yjn11wuyr9jm4mif-35fa7248.us2.manus.computer/`. The exact-host allowlist lived only in `/tmp/ilivir3-preview-config.mjs`; the endpoint and server are temporary sandbox review infrastructure, not a stable preview or deployment. No committed host or production configuration changed.
+- Browser acceptance covered 37 checks: the Projects index plus all five Sity detail routes, English and Persian (`lang`/`dir`), and 320, 390, and 1440 px widths. It checked exact canonical outbound links, local image loading, localized alt text/captions and demo caveats, and actual Projects-card navigation. There were 0 page errors, 0 console errors, 0 failed requests, and no horizontal overflow.
+- A further 8 browser checks confirmed the home and Projects meta/JSON-LD descriptions include the Sity entries and that About presents the updated English/Persian framing at 320, 390, and 1440 px without overflow; there were 0 page or console errors.
+- The final Impeccable detector output was `[]`. The full Ponytail review initially caught the About/SEO catalogue-framing mismatch; the copy was corrected and rechecked in the rebuilt preview. A subsequent full review found only that the handover needed this current Sity acceptance record, which is now added.
+
+**Release boundary and open items:** work remains on `feat/ilivir3-editorial-atelier` and the existing open/draft [PR #1](https://github.com/ILIV007/ILIVIR3-hub/pull/1). The current changes are intended only for that branch/PR. No merge or ILIVIR3 production deployment occurred; production, Cloudflare, and the separate Sity repository/account/deployments are unchanged. Eggino still needs an exact public source before details, images, or outbound actions can be added. The 873.19 kB Three.js warning and previously recorded development-only audit advisories remain separate future work.
+
+**Agent: Billy**

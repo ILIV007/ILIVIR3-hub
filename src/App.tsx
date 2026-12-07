@@ -24,12 +24,12 @@ const routeMeta: Record<string, { title: string; description: string }> = {
   "/": {
     title: "Software projects & digital resources",
     description:
-      "A portfolio by ILIV007 featuring selected projects linked to 18 checked public repositories, plus Eggino listed by name only pending verification.",
+      "A portfolio by ILIV007 featuring selected work from 18 projects linked to checked public repositories, five Sity site entries, and Eggino listed by name only pending verification.",
   },
   "/projects": {
     title: "Projects",
     description:
-      "Explore 18 projects linked to checked public repositories, with Eggino clearly listed as pending source verification.",
+      "Explore 18 projects linked to checked public repositories and five Sity site entries. Eggino is listed by name only while its source awaits verification.",
   },
   "/services": {
     title: "Ways to collaborate",

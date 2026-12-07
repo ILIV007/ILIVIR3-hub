@@ -11,13 +11,13 @@
 
 ## Overview
 
-ILIVIR3 is the portfolio of ILIV007. It presents 18 projects linked to public repositories checked for this catalogue, plus Eggino by name only while its source remains pending verification. English is the first-visit default; Persian is available with right-to-left layout and a saved language choice.
+ILIVIR3 is the portfolio of ILIV007. It presents 18 projects linked to public repositories checked for this catalogue, five Sity site entries, and Eggino by name only while its source remains pending verification. English is the first-visit default; Persian is available with right-to-left layout and a saved language choice.
 
 The site is a React single-page application. Its current route set is Home (`/`), Projects (`/projects`), Project Details (`/project/:slug`), Services (`/services`), About (`/about`), and Contact (`/contact`).
 
 ## Current portfolio
 
-The catalogue contains 18 projects linked to the following public repositories, plus one name-only item awaiting a source:
+The catalogue contains 18 projects linked to public repositories, five Sity site entries, and one name-only item awaiting a source:
 
 - **Arkeen Serpent** — a space-themed Snake-style arcade game and Telegram Mini App: [repository](https://github.com/ILIV007/arkeen-serpent), [public game](https://arkeen-serpent.pages.dev/).
 - **CV Website** — a bilingual portfolio and CV: [repository](https://github.com/ILIV007/Cv-website), [public site](https://iliv007-cv.vercel.app/).
@@ -37,13 +37,18 @@ The catalogue contains 18 projects linked to the following public repositories, 
 - **Void Ads** — a browser extension for ad/tracker blocking, consent-wall removal, and session separation: [repository](https://github.com/ILIV007/Void-ads), [public site](https://iliv007.github.io/Void-ads/).
 - **win-opt** — a PowerShell wizard for Windows health checks, cleanup, and diagnostics: [repository](https://github.com/ILIV007/win-opt), [public site](https://iliv007.github.io/win-opt/).
 - **Zoom SALK** — a computer-vision study evaluating ZoomNeXt for camouflaged object detection: [repository](https://github.com/ILIV007/Zoom-SALK).
+- **Launch** — a fictional launch-planning workspace demo: [live concept site](https://sity-launch.pages.dev/).
+- **Pulse** — a dashboard demo that displays synthetic activation and retention analytics: [live demo](https://sity-pulse.pages.dev/).
+- **Atlas** — an interactive gallery of five sample visual field notes: [live site](https://sity-atlas.pages.dev/).
+- **Learn** — a sample editorial library of essays, field notes, and short courses; its content is fictional: [live demo](https://sity-learn.pages.dev/).
+- **Flow** — a local-only guided intake demo for service requests; nothing is sent: [live demo](https://sity-flow.pages.dev/).
 - **Eggino** — name only; details, imagery, and external links remain omitted pending a verifiable public source.
 
-The [portfolio sources register](docs/sources/2026-12-06-ilivir3-portfolio-sources.md) records repository eligibility, README evidence, checked destinations, and media provenance. The [typeface source note](docs/sources/2026-12-06-typeface-sources.md) records the official font upstreams and bundled licenses.
+The [portfolio sources register](docs/sources/2026-12-06-ilivir3-portfolio-sources.md) records repository eligibility, README evidence, checked destinations, and Sity screenshot provenance. Sity source code and account/deployment configuration remain separate from this repository. The [typeface source note](docs/sources/2026-12-06-typeface-sources.md) records the official font upstreams and bundled licenses.
 
 ## Key features
 
-- Eighteen public-repository project entries, plus name-only Eggino pending verification, with bilingual cards and detail pages.
+- Eighteen public-repository project entries and five Sity site-only showcases, plus name-only Eggino pending verification, with bilingual cards and detail pages.
 - Bilingual category filters, project-specific external links, and source-status handling for sparse records.
 - English-first English/Persian copy, persistent language selection, and RTL support.
 - Responsive editorial layout, keyboard-accessible navigation, and reduced-motion support.

@@ -11,7 +11,7 @@ const BASE_URL = "https://ilivir3.pages.dev";
 const SITE_NAME = "ILIVIR3";
 const DEFAULT_TITLE = "Software projects & digital resources";
 const DEFAULT_DESCRIPTION =
-  "A portfolio by ILIV007 featuring projects linked to 18 checked public repositories, plus Eggino listed by name only while source verification is pending.";
+  "A portfolio by ILIV007 featuring 18 projects linked to checked public repositories, five Sity site entries, and Eggino listed by name only while source verification is pending.";
 
 function updateMeta(name: string, content: string, attr: "name" | "property" = "name") {
   let element = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${name}"]`);

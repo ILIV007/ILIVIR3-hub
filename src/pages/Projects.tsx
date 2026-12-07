@@ -14,8 +14,8 @@ export function Projects() {
         <h1 className="display-heading">{lang === "fa" ? "پروژه‌ها" : "Projects"}</h1>
         <p>
           {lang === "fa"
-            ? "مخزن عمومی ۱۸ پروژه برای این فهرست بررسی شده است. Eggino فقط با نام و تا زمان راستی‌آزمایی منبع نمایش داده می‌شود."
-            : "Public repositories for 18 projects were checked for this catalogue. Eggino is listed by name only while a public source awaits verification."}
+            ? "این فهرست شامل ۱۸ پروژه با مخزن عمومی و پنج نمونهٔ سایت Sity است. Eggino فقط با نام و تا زمان راستی‌آزمایی منبع عمومی نمایش داده می‌شود."
+            : "This catalogue includes 18 projects linked to public repositories and five Sity site entries. Eggino remains listed by name only while a public source awaits verification."}
         </p>
       </header>
 

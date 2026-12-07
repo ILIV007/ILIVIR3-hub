@@ -157,3 +157,39 @@ All 21 checklist steps are complete. The 39-file implementation-and-capture comm
 Final verification: `npm test` passed 13/13; lint, direct TypeScript checking, `git diff --check`, targeted Prettier checks, and the Vite production build passed. Browser acceptance passed 56 route checks and 11 functional checks, captured 13 review PNGs, and found no overflow at 320–1440px across the tested widths or page, console, and request failures. The Vite advisory for the 873.19 kB Three.js chunk remains. `npm audit` still reports eight development-dependency package entries (seven moderate, one critical), with no dependency fix applied.
 
 Open handoffs: Eggino needs an exact public source before adding facts/media/actions; the large Three.js chunk and development-tool advisories remain separate future work; the optional pending-oriented CSS class names remain a non-blocking cleanup note. The detailed capture paths and change inventory are in `docs/handovers/2026-12-06-ilivir3-editorial-atelier.md`.
+
+
+## Sity Portfolio Follow-up — 2026-12-07
+
+This addendum supersedes only the earlier Sity exclusion gate, now that Pino supplied exact canonical Pages URLs and purpose mappings and each canonical URL returned HTTP 200. Preserve the existing 18 verified repository entries and Eggino's pending-verification state. Add five site-only Sity portfolio entries; do not add or expose Sity repository URLs, source code, account details, deployment configuration, or ownership/contributor claims. Do not alter the separate Sity repository, Cloudflare account, or deployments. Do not merge PR #1 or deploy ILIVIR3.
+
+**Verified Sity mappings:**
+
+- Launch — `https://sity-launch.pages.dev/` — fictional SaaS product landing page and launch-planning demo; its live page says the board is illustrative and its content is invented for the demo.
+- Pulse — `https://sity-pulse.pages.dev/` — analytics dashboard displaying synthetic event and activation/retention data. Use only the canonical project URL; the deployment-specific generated hostname has a TLS handshake issue.
+- Atlas — `https://sity-atlas.pages.dev/` — interactive spatial gallery of five sample visual field notes.
+- Learn — `https://sity-learn.pages.dev/` — editorial learning library with fictional sample essays, field notes, and courses.
+- Flow — `https://sity-flow.pages.dev/` — guided service-request intake demo; the live page states entries stay in the current tab and are not sent.
+
+**Implementation plan:**
+
+1. Capture authentic first-viewport screenshots from each canonical live site, optimize them locally for the portfolio, and record source URL, capture format/dimensions, and file hashes in the portfolio source register. Do not substitute generated artwork or screenshots of the Pages control plane.
+2. Add five stable, bilingual Sity records to `src/data/projects.ts` with concise copy that preserves the demo/sample/synthetic/local-only caveats, exact site links, descriptive EN/FA alt text and media notes, and no repository URLs. Keep the existing 18 records unchanged and Eggino pending.
+3. Clarify in data comments and tests that `verified` can mean an evidenced public repository or a verified live site. Preserve the 18-repository allowlist check; add offline assertions for the five exact Sity URLs, screenshot assets, short descriptions, and the site-only/no-repository constraint. Keep tests independent of live network access.
+4. Update the portfolio intro and README counts/categories where needed, then update the source register and this plan with the verified mapping and follow-up outcome.
+5. Run tests, lint, typecheck, build, changed-file formatting and Impeccable detection. Run a fresh local/temporary preview and test the full Projects page, each Sity detail route in English and Persian, image loads, external destinations, and representative mobile/desktop widths. Record temporary preview URLs as ephemeral only.
+6. Apply a full Ponytail review to the changed code and verify the final diff. Commit and push only to `feat/ilivir3-editorial-atelier` / existing draft PR #1 if checks pass. Never merge, deploy, or modify Sity's repository/account/deployment.
+
+
+## Sity Portfolio Follow-up Delivery Record — 2026-12-07
+
+All six Sity follow-up implementation and acceptance steps are complete.
+
+- [x] Captured authentic first-viewport screenshots from the five canonical live Pages sites, optimized them as local WebP portfolio assets, and recorded provenance, dimensions, file sizes, and hashes in the source register.
+- [x] Added five bilingual site-only records with canonical links, evidence-based English/Persian descriptions, accessible image text, and explicit fictional/sample/synthetic/local-only caveats; preserved the 18 repository-backed records and pending Eggino.
+- [x] Extended offline data tests for the exact five URLs, local screenshots, bilingual card copy, category membership, and absence of repository links on the Sity records.
+- [x] Updated Projects, About, route SEO descriptions, default metadata, and JSON-LD so they describe the repository-backed catalogue and Sity site entries consistently; updated README and source register.
+- [x] Rebuilt and checked the temporary local/forwarded preview, browser routes, images, links, language states, and responsive widths; ran Impeccable detection and a full Ponytail review. Exact results are recorded in `docs/handovers/2026-12-06-ilivir3-editorial-atelier.md`.
+- [x] Updated this plan and the handover with the current Sity evidence and follow-up acceptance. Changes remain limited to the existing feature branch and draft PR #1; no merge, deployment, production, Cloudflare, or Sity source/account changes are in scope.
+
+The fresh acceptance run passed `npm test` (14/14), lint, typecheck, targeted Prettier checks, `git diff --check`, and the production build. Vite retains its existing Three.js chunk-size advisory at 873.19 kB. The final Impeccable detector returned an empty finding list. Open items remain Eggino source verification and the previously recorded bundle-size/development-tool advisory follow-ups; no dependency change was made here.

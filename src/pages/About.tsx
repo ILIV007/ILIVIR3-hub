@@ -19,8 +19,8 @@ export function About() {
       <section className="about-copy">
         <p>
           {lang === "fa"
-            ? "فهرست شامل ۱۸ پروژه با پیوند به مخزن‌های عمومی بررسی‌شده است. Eggino فقط با نام نمایش داده می‌شود و تا زمان راستی‌آزمایی منبع، جزئیات یا پیوندی ندارد."
-            : "The catalogue links 18 projects to public repositories checked for this portfolio. Eggino appears by name only, without details or links, while its source remains unverified."}
+            ? "فهرست شامل ۱۸ پروژه با پیوند به مخزن‌های عمومی بررسی‌شده و پنج مدخل Sity است که هرکدام به وب‌سایت زندهٔ خود پیوند دارند. Eggino فقط با نام نمایش داده می‌شود و تا زمان راستی‌آزمایی منبع، جزئیات یا پیوندی ندارد."
+            : "The catalogue links 18 projects to public repositories checked for this portfolio and includes five Sity entries linked to their live sites. Eggino appears by name only, without details or links, while its source remains unverified."}
         </p>
         <p>
           {lang === "fa"

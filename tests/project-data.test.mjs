@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
+import { existsSync, statSync } from "node:fs";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
@@ -79,13 +80,24 @@ function renderCard(project, lang = "en") {
   return renderToStaticMarkup(markup);
 }
 
-test("catalogue contains exactly the 18 approved verified repositories plus pending Eggino", () => {
+function escapeRenderedText(value) {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#x27;");
+}
+
+test("catalogue keeps the 18 approved verified repositories and pending Eggino alongside site-only showcases", () => {
   const verified = projects.filter((project) => project.sourceStatus === "verified");
+  const repositories = verified.filter((project) => project.repository);
   const pending = projects.filter((project) => project.sourceStatus === "pending");
-  assert.equal(verified.length, 18);
+  assert.equal(verified.length, 23);
+  assert.equal(repositories.length, 18);
   assert.equal(pending.length, 1);
   assert.deepEqual(
-    new Set(verified.map((project) => new URL(project.repository).pathname.split("/").at(-1))),
+    new Set(repositories.map((project) => new URL(project.repository).pathname.split("/").at(-1))),
     approvedRepositories,
   );
   assert.deepEqual(
@@ -94,13 +106,16 @@ test("catalogue contains exactly the 18 approved verified repositories plus pend
   );
 });
 
-test("slugs, ids, and repository URLs are unique and every verified entry has a public repository URL", () => {
+test("slugs, ids, and repository URLs are unique and every verified entry has a public destination", () => {
   for (const field of ["id", "slug", "repository"]) {
     const values = projects.map((project) => project[field]).filter(Boolean);
     assert.equal(new Set(values).size, values.length, `${field} values must be unique`);
   }
   for (const project of projects.filter((item) => item.sourceStatus === "verified")) {
-    assert.match(project.repository, /^https:\/\/github\.com\/ILIV007\/[A-Za-z0-9._-]+$/);
+    assert.ok(project.repository || project.site, `${project.slug} needs a verified public destination`);
+    if (project.repository) {
+      assert.match(project.repository, /^https:\/\/github\.com\/ILIV007\/[A-Za-z0-9._-]+$/);
+    }
     assert.ok(project.description && project.shortDesc, `${project.slug} needs evidence-backed descriptions`);
   }
 });
@@ -156,7 +171,7 @@ test("category labels are bilingual and category filtering includes pending only
     assert.ok(labels.en && labels.fa, `${category} needs English and Persian labels`);
     assert.ok(getProjectsByCategory(category).every((project) => project.category === category));
   }
-  assert.equal(getProjectsByCategory("All").length, 19);
+  assert.equal(getProjectsByCategory("All").length, 24);
   assert.equal(
     getProjectsByCategory("Pending verification")
       .map((project) => project.slug)
@@ -166,8 +181,16 @@ test("category labels are bilingual and category filtering includes pending only
   assert.equal(getProjectsByCategory("AI & assistants").length, 3);
 });
 
-test("web portfolios, donation page, profile, and hub use the websites and portals category", () => {
-  const expectedSlugs = ["cv-website", "donate", "iliv007-profile", "ilivir3-hub"];
+test("web portfolios, donation page, profile, hub, and Sity sites use the websites and portals category", () => {
+  const expectedSlugs = [
+    "cv-website",
+    "donate",
+    "iliv007-profile",
+    "ilivir3-hub",
+    "sity-launch",
+    "sity-atlas",
+    "sity-flow",
+  ];
   assert.deepEqual(
     getProjectsByCategory("Websites & portals").map((project) => project.slug),
     expectedSlugs,
@@ -176,6 +199,48 @@ test("web portfolios, donation page, profile, and hub use the websites and porta
     expectedSlugs.map((slug) => projects.find((project) => project.slug === slug).category),
     expectedSlugs.map(() => "Websites & portals"),
   );
+});
+
+test("five Sity entries use exact site-only links and authentic local screenshots", () => {
+  const expected = [
+    {
+      slug: "sity-launch",
+      site: "https://sity-launch.pages.dev/",
+      image: "/images/portfolio/sity-launch.webp",
+    },
+    { slug: "sity-pulse", site: "https://sity-pulse.pages.dev/", image: "/images/portfolio/sity-pulse.webp" },
+    { slug: "sity-atlas", site: "https://sity-atlas.pages.dev/", image: "/images/portfolio/sity-atlas.webp" },
+    { slug: "sity-learn", site: "https://sity-learn.pages.dev/", image: "/images/portfolio/sity-learn.webp" },
+    { slug: "sity-flow", site: "https://sity-flow.pages.dev/", image: "/images/portfolio/sity-flow.webp" },
+  ];
+  const sityProjects = projects.filter((project) => project.slug.startsWith("sity-"));
+  assert.deepEqual(
+    sityProjects.map(({ slug, site, image }) => ({ slug, site, image })),
+    expected,
+  );
+
+  for (const project of sityProjects) {
+    assert.equal(project.sourceStatus, "verified");
+    assert.equal(project.repository, undefined, `${project.slug} must remain site-only`);
+    assert.ok(project.description && project.descriptionFa && project.shortDesc && project.shortDescFa);
+    assert.ok(project.imageAlt && project.imageAltFa && project.mediaNote && project.mediaNoteFa);
+    const asset = new URL(`../public/${project.image.slice(1)}`, import.meta.url);
+    assert.ok(existsSync(asset), `${project.slug} screenshot asset must exist`);
+    assert.ok(statSync(asset).size > 10_000, `${project.slug} screenshot asset must not be empty`);
+
+    const markupEn = renderCard(project, "en");
+    const markupFa = renderCard(project, "fa");
+    assert.ok(markupEn.includes(`href="${project.site}"`), `${project.slug} English card link`);
+    assert.ok(markupFa.includes(`href="${project.site}"`), `${project.slug} Persian card link`);
+    assert.ok(markupEn.includes(`src="${project.image}"`), `${project.slug} image path`);
+    assert.ok(markupEn.includes(escapeRenderedText(project.imageAlt)), `${project.slug} English alt text`);
+    assert.ok(markupFa.includes(escapeRenderedText(project.imageAltFa)), `${project.slug} Persian alt text`);
+    assert.ok(markupEn.includes(escapeRenderedText(project.mediaNote)), `${project.slug} English media note`);
+    assert.ok(
+      markupFa.includes(escapeRenderedText(project.mediaNoteFa)),
+      `${project.slug} Persian media note`,
+    );
+  }
 });
 
 test("verified project tags have a Persian label for every English tag", () => {
